@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="fyscalys_template_wizard_view_form" model="ir.ui.view">
+    <field name="name">fyscalys.template.wizard.form</field>
+    <field name="model">fyscalys.template.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Modèle de facture Fyscalys">
+        <field name="company_id" invisible="1"/>
+        <field name="choice_ids" invisible="1"/>
+        <div class="alert alert-info mt-2" role="alert" invisible="choice_ids">
+          Aucun modèle n'est encore enregistré pour cette société (créez-en un dans l'éditeur Fyscalys).
+        </div>
+        <group invisible="not choice_ids">
+          <field name="choice_id" options="{'no_create': True, 'no_open': True}"/>
+        </group>
+        <p class="text-muted" invisible="not choice_id or choice_id.reference_version">
+          Ce modèle n'a pas encore de HTML de référence : enregistrez-le au moins une fois dans l'éditeur Fyscalys
+          avant de le retenir ici.
+        </p>
+        <footer>
+          <button name="action_select" type="object" string="Retenir ce modèle" class="btn-primary" invisible="not choice_id"/>
+          <button name="action_clear" type="object" string="Ne rien retenir" class="btn-secondary"/>
+          <button special="cancel" string="Annuler" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,3332 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fyscalys_sfe
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 05:41+0000\n"
+"PO-Revision-Date: 2026-12-07 05:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "%(created)s ajoutée(s), %(updated)s mise(s) à jour."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "%(name)s (NIF %(nif)s)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "%(used)s société(s) créée(s) sur %(max)s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "%(user)s est déjà responsable de la caisse « %(outlet)s »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid ""
+"%s\n"
+"\n"
+"Cette société est déjà inscrite chez Fyscalys : demandez à Fyscalys de l'ouvrir à votre clé partenaire."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_template_wizard.py:0
+msgid "%s (pas encore de HTML de référence)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"%s : aucun taux dans Odoo (chargez les taux de la DGI ou saisissez-le)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_tax_group.py:0
+msgid "%s groupe(s) chargé(s) depuis Fyscalys."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "(1 USD ="
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.report_dgi_annex
+msgid "(réf. Odoo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_number_separator__dash
+msgid "- (tiret)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_number_separator__dot
+msgid ". (point)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_number_separator__slash
+msgid "/ (barre oblique)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "1 %(cur)s = %(rate)s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_form
+msgid ": sa normalisation depuis Odoo n'est pas encore disponible."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "<span invisible=\"fyscalys_rate_missing\">·</span>"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid ""
+"<span invisible=\"fyscalys_state == 'sending'\"> La vérification est aussi "
+"faite automatiquement toutes les 10 minutes.</span>"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"<span invisible=\"not fyscalys_instant_normalization\">Activée</span>\n"
+"                <span invisible=\"fyscalys_instant_normalization\" class=\"text-warning\">Désactivée (envoi manuel)</span>"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid ""
+"<strong invisible=\"fyscalys_state != 'check'\">Normalisation à vérifier : </strong>\n"
+"          <strong invisible=\"fyscalys_state != 'pending'\">En attente de confirmation DGI : </strong>\n"
+"          <strong invisible=\"fyscalys_state != 'sending'\">Envoi à la DGI en cours. </strong>"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid ""
+"<strong>Facture non normalisée : ne la remettez pas au client.</strong>\n"
+"          Sans code DEF/DGI ni QR, elle n'a pas de valeur fiscale (exigence DGI)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "<strong>Facture normalisée DGI</strong> · n°"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "<strong>Normalisation DGI refusée : </strong>"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_instant_warning_wizard_view_form
+msgid ""
+"<strong>Une facture validée ne sera plus envoyée automatiquement à la DGI.</strong>\n"
+"            Elle restera « À normaliser », sans code DEF/DGI ni QR, tant que personne n'aura cliqué sur\n"
+"            le bouton « Normaliser (DGI) » sur cette facture (ou cet avoir)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__active
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__active
+msgid "Active"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_instant_normalization
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_instant_normalization
+msgid ""
+"Activé (par défaut) : la facture est envoyée à la DGI dès sa validation. "
+"Désactivé : la validation effectue toujours ses contrôles (client, articles,"
+" caisse, taux), mais la facture reste « À normaliser » sans être envoyée ; "
+"il faut cliquer sur le bouton « Normaliser (DGI) » pour l'envoyer. La tâche "
+"planifiée ne la reprend pas tant qu'elle n'a pas été envoyée au moins une "
+"fois."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Activée : la facture est envoyée à la DGI dès sa validation. Désactivée : la"
+" validation contrôle toujours les données (client, articles, caisse, taux), "
+"mais l'envoi attend un clic sur « Normaliser (DGI) »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:res.groups,name:fyscalys_sfe.group_fyscalys_manager
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+msgid "Administrateur"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__address
+msgid "Adresse"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__address
+msgid "Adresse DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__ir_actions_report__fyscalys_dgi_stamp__auto
+msgid "Ajouter les éléments DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_client_type__ao
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_company_type__ao
+msgid "Ambassade ou organisation internationale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_reference_type__ran
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move_reversal__fyscalys_reference_type__ran
+msgid "Annulation"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_template_wizard_view_form
+msgid "Annuler"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_instant_warning_wizard_view_form
+msgid "Annuler, garder l'envoi automatique"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_fix__apply_tax
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Appliquer la taxe du groupe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_form
+msgid "Archivée"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_search
+msgid "Archivées"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__is_specific_tax
+msgid "Article de type taxe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_ok
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_ok
+msgid ""
+"Article facturé avec normalisation DGI (via Fyscalys). Une facture qui "
+"contient un article non activé n'est pas normalisée : elle passe en erreur."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid "Aucun groupe DGI : la facture ne pourra pas être normalisée."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid "Aucun identifiant DGI retourné."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Aucun jeton e-MCF valide pour la caisse « %s » (Facturation › Configuration "
+"› Caisses Fyscalys)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_template_wizard_view_form
+msgid ""
+"Aucun modèle n'est encore enregistré pour cette société (créez-en un dans "
+"l'éditeur Fyscalys)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Aucun modèle retenu : les factures s'impriment avec le modèle Odoo (plus le "
+"bloc DGI)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Aucun nouveau taux."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Aucun taux CDF n'est enregistré dans Odoo pour la société « %(company)s » "
+"(devise : %(cur)s). La DGI attend toujours des montants en CDF, quelle que "
+"soit la devise de la comptabilité : saisissez ou chargez un taux pour le "
+"franc congolais (Comptabilité › Configuration › Devises)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Aucun taux d'Odoo pour %(cur)s au %(date)s : chargez les taux de la DGI "
+"(Paramètres › Fyscalys SFE) ou saisissez-le (Comptabilité › Configuration › "
+"Devises)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Aucun taux d'Odoo pour %(cur)s au %(date)s : chargez les taux de la DGI ou "
+"saisissez-le (Comptabilité › Configuration › Devises)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.actions.act_window,help:fyscalys_sfe.action_fyscalys_outlet
+msgid "Aucune caisse Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Aucune caisse Fyscalys sur la facture : choisissez-la (onglet DGI) ou "
+"désignez le vendeur comme responsable d'une caisse."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid ""
+"Aucune caisse avec un jeton e-MCF valide : il en faut une pour lire les taux"
+" de la DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid ""
+"Aucune société Fyscalys n'est liée : Paramètres › Facturation › Fyscalys SFE"
+" › Choisir ou créer la société."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+msgid "Aucune société n'est encore ouverte à cette clé partenaire."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid "Aucune taxe de vente ne correspond au groupe %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.actions.act_window,help:fyscalys_sfe.action_fyscalys_specific_tax
+msgid "Aucune taxe spécifique DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid "Aucune trace chez Fyscalys : nouvel envoi."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__autre
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__autre
+msgid "Autres"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__tax_regime__other
+msgid "Autres (convention particulière, sans activités, cessation d'activité)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid ""
+"Avec le taux de l'opérateur, chaque facture en devise peut porter un taux "
+"saisi à la main. La DGI demande un taux proche du taux moyen de la Banque "
+"centrale du Congo (à 1 % près, SFE 1.30) : vérifiez-le à chaque saisie."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_warning
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_warning
+msgid "Avertissements DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Avoir"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "Avoir %s : choisissez la facture d'origine."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_reference_type__ram
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move_reversal__fyscalys_reference_type__ram
+msgid "Avoir suite reprise"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_refund_ids
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_refund_ids
+msgid "Avoirs"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Avoirs de cette facture"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_dgi_type__bie
+msgid "Bien"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_dgi_type
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_dgi_type
+msgid ""
+"Bien ou service : groupes de taxation ordinaires. Taxe : seulement les "
+"groupes d'articles de type taxe (L, N…), dont le prix est le montant de la "
+"taxe."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_product_type__consu
+msgid "Biens"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_product_type
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_product_type
+msgid ""
+"Biens et services, comme dans Odoo. Taxe : taxe ou redevance facturée comme "
+"un article (groupes DGI L, N…), enregistrée en Service dans Odoo."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Caisse :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_outlet
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_outlet_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_outlet_id
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_form
+msgid "Caisse Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_outlet_id
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_outlet_id
+msgid ""
+"Caisse dont le jeton e-MCF sert à normaliser la facture. Par défaut, celle "
+"de l'utilisateur connecté (sinon celle du vendeur de la facture)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_form
+msgid "Caisse en mode"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid ""
+"Caisse « %s » : aucun module e-MCF trouvé pour ce jeton. Vérifiez le jeton "
+"et réessayez."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "Caisse « %s » : le jeton e-MCF est invalide."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid ""
+"Caisse « %s » : le jeton e-MCF n'est plus à jour. Générez un nouveau jeton."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Caisses"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.actions.act_window,name:fyscalys_sfe.action_fyscalys_outlet
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_outlet_ids
+#: model:ir.ui.menu,name:fyscalys_sfe.menu_fyscalys_outlet
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_list
+msgid "Caisses Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:res.groups,comment:fyscalys_sfe.group_fyscalys_manager
+msgid ""
+"Caisses et jetons e-MCF, taux de normalisation, groupes DGI ; toutes les "
+"caisses ; renvois."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "Caisses rechargées"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__can_create
+msgid "Can Create"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__cartebancaire
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__cartebancaire
+msgid "Carte bancaire"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.constraint,message:fyscalys_sfe.constraint_fyscalys_tax_group_code_uniq
+msgid "Ce groupe DGI existe déjà."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_template_wizard.py:0
+msgid ""
+"Ce modèle n'a pas encore de HTML de référence (enregistrez-le au moins une "
+"fois dans l'éditeur Fyscalys)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_template_wizard_view_form
+msgid ""
+"Ce modèle n'a pas encore de HTML de référence : enregistrez-le au moins une fois dans l'éditeur Fyscalys\n"
+"          avant de le retenir ici."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+msgid ""
+"Cette clé partenaire ne peut pas créer de société (droit manquant ou quota "
+"atteint). Contactez Fyscalys."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Chaque caisse porte son jeton e-MCF ; une facture est normalisée avec le "
+"jeton de la caisse de son vendeur."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_load_dgi_rates
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_load_dgi_rates
+msgid "Charger chaque jour les taux de la DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Charger les taux de la DGI maintenant"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__choice_ids
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__choice_ids
+msgid "Choice"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_defer_outlet_choice
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_defer_outlet_choice
+msgid "Choisir la caisse après validation"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Choisir le modèle"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_template_wizard
+msgid "Choisir le modèle de facture Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Choisir ou créer la société"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_company_wizard
+msgid "Choisir ou créer la société Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__mode__link
+msgid "Choisir une société existante"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid "Choisissez d'abord le groupe DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/account_move_reversal.py:0
+msgid ""
+"Choisissez le type de facture d'avoir (DGI) : correction, annulation, "
+"reprise ou RRR."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Choisissez le type de facture d'avoir : correction, annulation, reprise ou "
+"RRR."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_template_wizard.py:0
+msgid ""
+"Choisissez un modèle (ou utilisez « Ne rien retenir » pour revenir au modèle"
+" Odoo seul)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "Choisissez une société."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Choix de la caisse"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__cheques
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__cheques
+msgid "Chèques"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_fix__classify_tax
+msgid "Classer la taxe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Classer la taxe dans ce groupe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Client :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "Client « %(partner)s » : renseignez %(missing)s (fiche du client)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Clé partenaire"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_api_key
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_api_key
+msgid "Clé partenaire Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Clé partenaire délivrée par Fyscalys. Un abonnement Fyscalys SFE actif est "
+"nécessaire."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__code
+msgid "Code"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_code
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_code
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_out_invoice_tree_fyscalys
+msgid "Code DEF/DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Code DEF/DGI :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_origin_code
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_origin_code
+msgid "Code DEF/DGI de la facture de base"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Code article (référence interne)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_dgi_code
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_dgi_code
+msgid "Code de normalisation (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Code envoyé à la DGI, par défaut la référence interne"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__tax_regime__cm
+msgid "Code minier"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_dgi_code
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_dgi_code
+msgid ""
+"Code transmis à la DGI à la place de la référence interne de l'article. "
+"Laissez vide pour envoyer la référence interne (ou l'identifiant Odoo à "
+"défaut)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Code-barres"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_product_type__combo
+msgid "Combo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__company_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__company_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_counters
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_counters
+msgid "Compteurs"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Compteurs :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__token_state__valid
+msgid "Connecté"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid "Connexion coupée pendant l'envoi : %s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Connexion réussie"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Connexion à Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Contraire aux règles de la DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Contrôle désactivé : des factures sans code DEF/DGI peuvent être imprimées "
+"et envoyées, contrairement aux règles de la DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_reference_type__cor
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move_reversal__fyscalys_reference_type__cor
+msgid "Correction"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__create_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__create_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__create_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__create_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__create_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__create_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__create_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__create_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__create_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__create_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__create_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__create_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__credit
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__credit
+msgid "Crédit (paiement différé)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+msgid "Créer la société"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__mode__create
+msgid "Créer la société chez Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.actions.act_window,help:fyscalys_sfe.action_fyscalys_outlet
+msgid ""
+"Créez une caisse et renseignez son jeton e-MCF, ou rechargez les caisses déjà déclarées chez Fyscalys.\n"
+"        Chaque facture est normalisée avec le jeton de sa caisse."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_choice__origin__created
+msgid "Créée par la clé"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_nim
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_nim
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_out_invoice_tree_fyscalys
+msgid "DEF NID"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "DEF NID :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "DGI : %s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.report_invoice_document_fyscalys
+msgid "DUPLICATA"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_datetime
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_datetime
+msgid "Date DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_request
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_request
+msgid "Demande envoyée"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_sent_at
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_sent_at
+msgid "Dernier envoi"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_error
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_error
+msgid "Dernière erreur"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid ""
+"Des caisses sont rattachées à la société Fyscalys actuelle : archivez-les "
+"avant de changer de société."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__description
+msgid "Description"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "Devise %(cur)s non proposée par Fyscalys (devises : %(list)s)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"Devise de l'article : %(cur)s, différente de celle de la société courante "
+"(%(company_cur)s). Le prix affiché n'est pas forcément celui qui sera "
+"réellement facturé : vérifiez la société de l'article (onglet Informations "
+"générales)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_normalization_currency_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_normalization_currency_id
+msgid "Devise de normalisation"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Devises"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_currency_ids
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_currency_ids
+msgid "Devises Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid "Devises Fyscalys inconnues d'Odoo : %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Devises proposées sur les factures : %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_journal__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_reversal__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_tax__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__device_mode
+msgid "Dispositif"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Données DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__tax_regime__dc
+msgid "Droit commun"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Délier la société Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Désactiver (envoi manuel)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_instant_warning_wizard_view_form
+msgid "Désactiver la normalisation instantanée ?"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_instant_warning_wizard_view_form
+msgid "Désactiver quand même"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_defer_outlet_choice
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_defer_outlet_choice
+msgid ""
+"Désactivé (par défaut) : la caisse (et son jeton) doit être connue et valide"
+" dès la validation, comme les autres contrôles. Activé : la validation ne "
+"contrôle plus la caisse (les autres contrôles restent inchangés) ; la "
+"facture reste « À normaliser » jusqu'à ce qu'un administrateur « "
+"Normalisation DGI » choisisse la caisse (onglet DGI) et clique sur « "
+"Normaliser (DGI) » — la normalisation instantanée n'envoie donc plus "
+"automatiquement tant que la caisse n'est pas choisie."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Désactivé (par défaut) : la caisse doit être choisie et valide dès la "
+"validation de la facture, comme les autres contrôles. Activé : la validation"
+" ne l'exige plus, elle reste « À normaliser » jusqu'à ce qu'un "
+"administrateur « Normalisation DGI » la choisisse (onglet DGI) et clique sur"
+" « Normaliser (DGI) »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__email
+msgid "E-mail"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_state__pending
+msgid "En attente DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_state__error
+msgid "En erreur"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Enregistrer le format chez Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Enregistrer le préfixe chez Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid "Enregistrée par la DGI, confirmation attendue."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_state__sending
+msgid "Envoi en cours"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Envoi manuel : chaque facture (ou avoir) validée reste « À normaliser » tant que le bouton « Normaliser (DGI) »\n"
+"                n'a pas été cliqué sur la facture."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_attempts
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_attempts
+msgid "Envois"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__especes
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__especes
+msgid "Espèces"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Estimé d'après la taxe de vente"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_block_unnormalized
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_block_unnormalized
+msgid ""
+"Exigence DGI (SFE 1.5) : une facture ne doit pas exister sans ses éléments "
+"de sécurité. Désactiver ce contrôle permet de remettre au client une facture"
+" sans code DEF/DGI, contrairement aux règles de la DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Exigence DGI : une facture ne doit pas être remise au client sans son code "
+"DEF/DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_partner__fyscalys_client_type
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_users__fyscalys_client_type
+msgid ""
+"Exigé sur une facture normalisée. Personne : physique, commerçante ou "
+"profession libérale ; société : personne morale, ambassade ou organisation "
+"internationale. Le NIF (« N° TVA ») est obligatoire pour une personne "
+"morale, une personne physique commerçante et une profession libérale."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__tax_regime__ep
+msgid "Exonération partielle"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_wizard__tax_regime__et
+msgid "Exonération totale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__token_expiry
+msgid "Expiration du jeton"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__token_state__expiring
+msgid "Expire bientôt"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__token_state__expired
+msgid "Expiré"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid ""
+"FC entre les montants en FC d'Odoo et ceux\n"
+"          de la DGI (arrondis de conversion). Une quantité de 1, ou un taux sans décimales, l'évite."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "FC)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.report_dgi_annex
+msgid "Facture"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Facture Odoo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_dgi_type__ft
+msgid "Facture d'acompte"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_dgi_type__et
+msgid "Facture d'acompte à l'exportation"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_dgi_type__fa
+msgid "Facture d'avoir"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_dgi_type__ea
+msgid "Facture d'avoir à l'exportation"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Facture d'origine"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Facture de base"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_dgi_type__fv
+msgid "Facture de vente"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_dgi_type__ev
+msgid "Facture de vente à l'exportation"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Facture envoyée à la DGI : elle ne peut plus être modifiée. Faites un avoir."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Facture normalisée : le montant total doit être positif (exigence DGI)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Facture normalisée DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/ir_actions_report.py:0
+msgid ""
+"Facture(s) non normalisée(s) auprès de la DGI : %s. Elles ne peuvent être ni"
+" imprimées ni envoyées avant d'avoir reçu leur code DEF/DGI (exigence DGI)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_ir_actions_report__fyscalys_dgi_stamp
+msgid ""
+"Factures clients normalisées : le module ajoute le QR, le code DEF/DGI et "
+"les mentions DGI à ce modèle, sauf s'il les affiche déjà (par exemple avec "
+"<t t-call=\"fyscalys_sfe.dgi_block\"/>)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Factures non normalisées"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__fyscalys_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__fyscalys_id
+msgid "Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.actions.server,name:fyscalys_sfe.cron_fyscalys_retry_ir_actions_server
+msgid "Fyscalys : reprise des normalisations DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.actions.server,name:fyscalys_sfe.cron_fyscalys_dgi_rates_ir_actions_server
+msgid "Fyscalys : taux de change de la DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_currency_ids
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_currency_ids
+msgid "Fyscalys Currency"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_enabled
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_enabled
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__fyscalys_enabled
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_users__fyscalys_enabled
+msgid "Fyscalys Enabled"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_fix
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_fix
+msgid "Fyscalys Fix"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_instant_warning_ack
+msgid "Fyscalys Instant Warning Ack"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__fyscalys_nif_required
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_users__fyscalys_nif_required
+msgid "Fyscalys Nif Required"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_outlet_count
+msgid "Fyscalys Outlet Count"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_print_ref
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_print_ref
+msgid "Fyscalys Print Ref"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_qr_url
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_qr_url
+msgid "Fyscalys Qr Url"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_rate_missing
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_rate_missing
+msgid "Fyscalys Rate Missing"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_reversal__fyscalys_required
+msgid "Fyscalys Required"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Fyscalys SFE (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid "Fyscalys a refusé la demande (%s) : %s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid ""
+"Fyscalys indique l'état « %s » pour cette facture : vérifiez avant de la "
+"renvoyer."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid "Fyscalys injoignable : %s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Fyscalys n'a pas renvoyé d'adresse pour l'éditeur."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid "Fyscalys ne propose aucune devise pour cette société."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_line__fyscalys_dgi_group_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_tax__fyscalys_dgi_group
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_dgi_group_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_dgi_group_id
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Groupe DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move_line__fyscalys_dgi_group_id
+msgid ""
+"Groupe DGI envoyé pour cette ligne : celui de sa taxe de vente (TVA). "
+"Changez la taxe pour changer de groupe."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_tax_group
+msgid "Groupe de taxation DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_dgi_group_id
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_dgi_group_id
+msgid ""
+"Groupe de taxation DGI de l'article. Estimé d'après la taxe de vente (son "
+"groupe, sinon son taux), modifiable ; un écart avec la taxe de vente est "
+"signalé."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_tax__fyscalys_dgi_group
+msgid ""
+"Groupe de taxation DGI envoyé pour les lignes portant cette taxe (TVA). Le "
+"taux de la taxe doit être celui du groupe. La liste vient de Fyscalys "
+"(Groupes DGI)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_tax_group.py:0
+#: model:ir.actions.act_window,name:fyscalys_sfe.action_fyscalys_tax_group
+#: model:ir.ui.menu,name:fyscalys_sfe.menu_fyscalys_tax_group
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_tax_group_view_list
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Groupes DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Gérer les caisses"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Gérer les modèles (éditeur Fyscalys)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_off_screen
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_off_screen
+msgid "Hors champ (groupe A)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_chart_template__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_journal__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_line__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_reversal__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_tax__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "INV"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.report_invoice_document_fyscalys
+msgid "INV/2023/0001"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__fyscalys_id
+msgid "Identifiant Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_nim
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_nim
+msgid "Identifiant du module e-MCF (NIM) renvoyé par la DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_template_id
+msgid "Identifiant du modèle de facture Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_company_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_company_id
+msgid "Identifiant société Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__nat
+msgid "Identification nationale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_qr_image
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_qr_image
+msgid "Image du QR DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_print_count
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_print_count
+msgid "Impressions"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_block_unnormalized
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_block_unnormalized
+msgid "Interdire l'impression et l'envoi d'une facture non normalisée"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__mcf_token
+msgid "Jeton e-MCF"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__token_state__invalid
+msgid "Jeton invalide"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_search
+msgid "Jeton à renouveler"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_account_journal
+msgid "Journal"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_tax_group.py:0
+msgid "L'API n'a renvoyé aucun groupe de taxation."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"L'article « %s » n'est pas activé pour la normalisation DGI (case « "
+"Normalisation DGI » de sa fiche)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"L'avoir doit garder le taux de la facture d'origine : actualisez le taux de "
+"l'avoir."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "L'avoir doit être au nom du client de la facture d'origine (%s)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "L'avoir doit être dans la devise de la facture d'origine (%s)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid ""
+"La DGI a peut-être déjà enregistré cette facture. Ne la renvoyez qu'après "
+"avoir vérifié sur le portail DGI qu'elle n'y figure pas. Continuer ?"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_ambiguous
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_ambiguous
+msgid ""
+"La DGI a pu enregistrer la facture sans le confirmer : elle n'est pas "
+"renvoyée automatiquement."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"La caisse « %(outlet)s » est celle de %(user)s : seul un administrateur « "
+"Normalisation DGI » peut facturer sur la caisse d'un autre."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"La caisse « %s » utilise un MCF physique ou un MCF-Agent : sa normalisation "
+"depuis Odoo n'est pas encore disponible."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "La facture d'origine %s n'est pas normalisée (code DEF/DGI)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "La facture n'a aucune ligne d'article."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"La normalisation instantanée n'envoie plus automatiquement : elle attend que"
+" la caisse soit choisie."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid ""
+"La taxe de vente sera classée dans ce groupe DGI pour tous les articles qui "
+"la portent. Continuer ?"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"La taxe de vente « %(tax)s » (%(rate)s %%) ne correspond pas au groupe "
+"%(group)s (%(group_rate)s %%)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"La taxe de vente « %(tax)s » est au groupe %(tax_group)s, l'article au "
+"groupe %(group)s : la facture partira au groupe %(tax_group)s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"La taxe de vente « %(tax)s » n'a pas de groupe DGI : groupe %(group)s estimé"
+" d'après son taux."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_fyscalys_company_wizard__password
+msgid ""
+"Laissez vide : un lien pour le choisir est envoyé par e-mail à "
+"l'administrateur."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__write_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__write_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__write_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__write_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__write_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__write_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__write_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__write_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__write_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__write_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__write_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__write_date
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_normalization_currency_id
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_normalization_currency_id
+msgid ""
+"Le CDF (franc congolais) : la DGI reçoit toujours des montants dans cette "
+"devise, quelle que soit celle de cet article, de la facture, ou de la "
+"comptabilité de la société (convertis)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid ""
+"Le NIF %(dgi)s du jeton ne correspond pas au NIF %(nif)s de la société."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid ""
+"Le NIF de cette société (%(fys)s) ne correspond pas à celui de la société "
+"Odoo (%(odoo)s)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Le jeton e-MCF de la caisse « %s » a expiré : renseignez un nouveau jeton."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__ir_actions_report__fyscalys_dgi_stamp__none
+msgid "Le modèle affiche déjà les éléments DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_fyscalys_tax_group__is_specific_tax
+msgid "Le prix de l'article est le montant de la taxe : il part en type TAX."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Le taux de 1 %(cur)s = 1 %(company_cur)s semble erroné : aucun taux n'est "
+"enregistré dans Odoo pour %(cur)s, qui est tombé sur ce taux par défaut. "
+"Chargez les taux de la DGI ou saisissez le bon taux (Comptabilité › "
+"Configuration › Devises, ou directement sur la facture)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Le taux de la facture n'est plus le taux d'Odoo du jour (1 %(cur)s = "
+"%(rate)s) : actualisez-le ou passez en « Taux de l'opérateur »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_journal__fyscalys_ok
+msgid ""
+"Les factures et avoirs clients enregistrés dans ce journal sont soumis à la "
+"normalisation DGI (bouton « Normaliser (DGI) », onglet DGI, QR et code "
+"DEF/DGI à l'impression). Décochez uniquement si ce journal ne sert jamais à "
+"de vraies ventes à des clients : la DGI exige la normalisation même pour les"
+" ventes exonérées de TVA (groupes DGI A, hors champ, ou E, export) — ce ne "
+"sont pas des cas à exclure ici, l'article ou la taxe s'en chargent déjà."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid ""
+"Les montants en FC d'Odoo (%(odoo)s) et ceux que calculera la DGI (%(dgi)s) "
+"diffèrent, souvent après un changement de taux : modifiez une ligne pour "
+"faire recalculer les taxes, puis validez."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_load_dgi_rates
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_load_dgi_rates
+msgid ""
+"Les taux publiés par la DGI sont enregistrés chaque jour dans les taux "
+"d'Odoo de la société."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__label
+msgid "Libellé"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+msgid "Lier cette société"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_template_wizard.py:0
+msgid "Liez d'abord une société Fyscalys (Paramètres › Fyscalys SFE)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Liez d'abord une société Fyscalys."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %(line)s » : l'article n'est pas sur la facture d'origine "
+"%(origin)s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %(line)s » : l'avoir reprend le prix de la facture d'origine "
+"(%(price)s)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %(line)s » : la taxe « %(tax)s » n'a pas de groupe DGI (Comptabilité"
+" › Configuration › Taxes)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %(line)s » : le groupe DGI %(group)s n'est plus servi par Fyscalys."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %(line)s » : une taxe spécifique ne se combine pas avec une TVA "
+"comprise dans le prix (TTC) ; la DGI ne trouverait pas le même total "
+"qu'Odoo. Utilisez la TVA hors taxe (HT) du groupe %(group)s pour cet "
+"article."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %s » : il faut une, et une seule, taxe de vente (TVA) avec un groupe"
+" DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %s » : la taxe spécifique doit précéder la TVA et affecter sa base "
+"(ordre des taxes)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"Ligne « %s » : quantité et montant doivent être positifs sur une facture "
+"normalisée (exigence DGI ; une remise se fait sur la ligne, un retour par un"
+" avoir)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__device_mode__physical
+msgid "MCF physique"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__device_mode__agent
+msgid "MCF-Agent"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__mobilemoney
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__mobilemoney
+msgid "Mobile money"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_wizard__choice_id
+msgid "Modèle"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_template_wizard.py:0
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_template_choice
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_template_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_template_name
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_template_wizard_view_form
+msgid "Modèle de facture Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Modèle retenu :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Modèles créés dans l'éditeur de l'application Fyscalys. L'ouverture de "
+"l'éditeur depuis Odoo n'expose jamais la clé partenaire au navigateur (jeton"
+" court, à usage unique)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Modèles de facture"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Montant"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__password
+msgid "Mot de passe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_payment_method
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_payment_method
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Moyen de paiement DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_payment_method
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_payment_method
+msgid "Moyen de paiement DGI par défaut"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_payment_method
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_payment_method
+msgid ""
+"Moyen de paiement déclaré à la DGI. Crédit : la facture sera payée plus "
+"tard. Par défaut, celui des réglages (Paramètres › Fyscalys SFE)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__nif
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__nif
+msgid "NIF"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_company_nif
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_company_nif
+msgid "NIF chez Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_res_partner_filter_fyscalys
+msgid "NIF manquant (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__nim
+msgid "NIM"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "NIM %(nim)s · NIF %(nif)s · jeton valide jusqu'au %(exp)s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__group_type
+msgid "Nature"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_reference_type
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_reference_type
+msgid ""
+"Nature de l'avoir exigée par la DGI et imprimée sur l'avoir. Correction, "
+"annulation et reprise : articles de la facture d'origine, à son prix, dans "
+"la limite des quantités restantes, même devise et même taux. RRR (remise, "
+"ristourne, rabais) : pas de facture de référence, lignes libres."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move_reversal__fyscalys_reference_type
+msgid ""
+"Nature de l'avoir exigée par la DGI, imprimée sur l'avoir. Correction, "
+"annulation et reprise renvoient à la facture d'origine (ses articles, à son "
+"prix, dans la limite des quantités restantes) ; RRR (remise, ristourne, "
+"rabais) n'a pas de facture de référence."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_instant_warning_wizard__dont_show_again
+msgid "Ne plus afficher cet avertissement"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_instant_warning_wizard_view_form
+msgid "Ne plus afficher cet avertissement la prochaine fois"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_template_wizard_view_form
+msgid "Ne rien retenir"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__last_name
+msgid "Nom"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__name
+msgid "Nom de la caisse"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_dgi_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_dgi_name
+msgid "Nom de normalisation (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_fyscalys_outlet__official_name
+msgid ""
+"Nom du point de vente déclaré à la DGI (shopName), lu à la vérification du "
+"jeton."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Nom envoyé à la DGI, par défaut le libellé de la ligne"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Nom et code réservés pour la normalisation (facultatif)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__official_name
+msgid "Nom officiel DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_dgi_name
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_dgi_name
+msgid ""
+"Nom transmis à la DGI à la place du libellé de la ligne de facture. Laissez "
+"vide pour envoyer le libellé de la ligne (ou le nom de l'article à défaut)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_print_count
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_print_count
+msgid ""
+"Nombre de documents PDF produits pour la facture normalisée : la première "
+"impression ou le premier envoi est l'original, les suivants portent la "
+"mention DUPLICATA (SFE 1.8, 2.1 f)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__token_state__none
+msgid "Non connecté"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_journal__fyscalys_ok
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_ok
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_ok
+#: model:res.groups.privilege,name:fyscalys_sfe.res_groups_privilege_fyscalys
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_search_view_fyscalys
+msgid "Normalisation DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_instant_normalization
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_instant_normalization
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Normalisation instantanée"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:res.groups,comment:fyscalys_sfe.group_fyscalys_user
+msgid "Normalise ses factures sur sa caisse, voit les données DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Normaliser (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_state__done
+msgid "Normalisée"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid "Numéro DGI : %(prefix)s%(sep)sAAAA%(sep)sNNNNN."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_print_number__odoo
+msgid "Numéro Odoo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Numéro affiché comme numéro de la facture : celui sous lequel la DGI l'a "
+"enregistrée (recommandé), ou celui d'Odoo. L'autre est imprimé en référence."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_print_number
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_print_number
+msgid ""
+"Numéro affiché comme numéro de la facture sur le document : celui sous "
+"lequel la DGI a enregistré la facture (attribué par Fyscalys), ou celui "
+"d'Odoo. L'autre numéro est imprimé en référence. La pièce comptable d'Odoo "
+"garde toujours son propre numéro."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_print_name
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_print_name
+msgid "Numéro affiché sur le document (réglage « Numéro imprimé »)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_invoice_number
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_origin_number
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_invoice_number
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_origin_number
+msgid ""
+"Numéro attribué par Fyscalys (séquence de la société, sans trou) et "
+"enregistré à la DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_print_number__dgi
+msgid "Numéro de normalisation (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_print_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_print_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_print_number
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_print_number
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Numéro imprimé"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_out_invoice_tree_fyscalys
+msgid "N° DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "N° DGI : %s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_origin_number
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_origin_number
+msgid "N° DGI de la facture de base"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_invoice_number
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_invoice_number
+msgid "N° de facture DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "N° de facture DGI :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_external_number
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_external_number
+msgid "N° envoyé à la DGI (logiciel)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_account_invoice_filter_fyscalys
+msgid "N° ou code DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Odoo envoie toujours son propre numéro à la DGI (champ « rn » de la demande). Pour que la DGI\n"
+"                l'enregistre réellement à la place du numéro Fyscalys, demandez à Fyscalys de régler votre société\n"
+"                sur « numéro du logiciel » — un réglage fait par Fyscalys, pas depuis Odoo. Une fois actif, ce\n"
+"                numéro apparaît sur la facture (onglet DGI, « N° envoyé à la DGI »)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Opérateur :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_off_screen
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_off_screen
+msgid ""
+"Opération hors champ de la TVA : le code d'article « HORS CHAMP » est "
+"transmis à la DGI (groupe A seulement)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__origin
+msgid "Origine"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_company_choice__origin__granted
+msgid "Ouverte par Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Paiement :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"Pas de référence interne : la DGI recevra l'identifiant Odoo de l'article "
+"comme code."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid "Pas de réponse de Fyscalys (%s) : la facture a pu être enregistrée."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_client_type__pm
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_company_type__pm
+msgid "Personne morale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_client_type__pp
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_person_type__pp
+msgid "Personne physique"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_client_type__pc
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_person_type__pc
+msgid "Personne physique commerçante"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Plus aucune facture ne sera normalisée auprès de la DGI tant que la société "
+"ne sera pas liée de nouveau. Les factures déjà normalisées ne changent pas. "
+"Continuer ?"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid "Plusieurs taxes de vente ont un groupe DGI (%s) : n'en gardez qu'une."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Prix de vente"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_price_equivalence
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_price_equivalence
+msgid ""
+"Prix de vente dans les autres devises Fyscalys de la société, au cours du "
+"jour d'Odoo."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_client_type__pl
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_partner__fyscalys_person_type__pl
+msgid "Profession libérale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Proposé sur les nouvelles factures, modifiable avant validation. Crédit : "
+"facture payée plus tard ; un avoir ne déclare pas de paiement."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_payment_method
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_payment_method
+msgid ""
+"Proposé sur les nouvelles factures, modifiable avant validation. Crédit : "
+"facture payée plus tard."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Préfixe de la séquence de factures d'Odoo (ex. « INV » dans INV/2026/00001), purement indicatif :\n"
+"                il n'a aucun effet sur vos factures ni sur la numérotation Fyscalys ou la DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_invoice_prefix
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_invoice_prefix
+msgid ""
+"Préfixe de la séquence de factures d'Odoo (ex. « INV » dans INV/2026/00001)."
+" Purement indicatif pour Fyscalys, qui peut mieux reconnaître ainsi la série"
+" de ce logiciel ; n'a aucun effet sur vos factures ni sur la numérotation "
+"Fyscalys ou la DGI. À enregistrer chez Fyscalys avec le bouton ci-dessous."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_invoice_prefix
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_invoice_prefix
+msgid "Préfixe de numérotation (logiciel)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_number_prefix
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_number_prefix
+msgid "Préfixe du numéro DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_number_prefix
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_number_prefix
+msgid ""
+"Préfixe du numéro de facture envoyé à la DGI (rn), ex. « INV » dans "
+"INV-2026-00027 : 1 à 10 lettres majuscules ou chiffres. Les codes FV, FT, "
+"FA, EV, ET, EA, ES et PAY sont réservés à d'autres numérotations et refusés "
+"par Fyscalys."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid "Préfixe effacé."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid "Préfixe enregistré : %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Préfixe et séparateur du numéro réellement envoyé à la DGI (celui ci-dessus, « rn »), ex.\n"
+"                « INV-2026-00027 » : à ne pas confondre avec le préfixe purement indicatif ci-dessus. Laissez vide\n"
+"                pour les valeurs par défaut de Fyscalys (INV et « - »)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_company.py:0
+msgid "Préfixe et séparateur par défaut rétablis (INV-AAAA-NNNNN)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__first_name
+msgid "Prénom"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_qr
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_qr
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "QR DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_qr_image
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_qr_image
+msgid "QR code de la facture normalisée (même valeur que celui imprimé)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__quota_info
+msgid "Quota de création"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__rccm
+msgid "RCCM"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_reference_type__rrr
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move_reversal__fyscalys_reference_type__rrr
+msgid "RRR (remise, ristourne, rabais)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__company_name
+msgid "Raison sociale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_tax_group_view_list
+msgid "Recharger depuis Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_list
+msgid "Recharger les caisses"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Recharger les devises"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_external_number
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_external_number
+msgid ""
+"Rempli seulement si Fyscalys a réglé la société pour envoyer à la DGI le "
+"numéro du logiciel (celui d'Odoo, déjà envoyé dans chaque demande) plutôt "
+"que sa propre séquence : ce réglage se fait auprès de Fyscalys, Odoo ne peut"
+" pas le changer lui-même. Dans ce cas, ce numéro est bien celui que la DGI a"
+" réellement enregistré, à la place de « N° de facture DGI » ci-dessus."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid ""
+"Renseignez l'URL de l'API et la clé partenaire : Paramètres › Facturation › "
+"Fyscalys SFE."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Renvoyer malgré tout"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_ir_actions_report
+msgid "Report Action"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Repères Odoo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__user_id
+msgid "Responsable"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_template_wizard_view_form
+msgid "Retenir ce modèle"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_tax_group_view_search
+msgid "Retirés par Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_instant_warning_wizard
+msgid "Risque de la normalisation manuelle"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Réactiver l'envoi automatique"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "Réf. Odoo : %s"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Régime :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__tax_regime
+msgid "Régime fiscal"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_tax_regime
+msgid "Régime fiscal (Fyscalys)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_ambiguous
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_ambiguous
+msgid "Réponse DGI ambiguë"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid ""
+"Réponse DGI ambiguë et aucune trace chez Fyscalys : vérifiez sur le portail "
+"DGI avant de renvoyer (bouton « Renvoyer malgré tout »)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_response
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_response
+msgid "Réponse Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Réservé aux administrateurs d'Odoo."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid "Réservé aux administrateurs « Normalisation DGI »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_instant_warning_wizard_view_form
+msgid ""
+"Sans ce clic, la facture n'a pas de valeur fiscale (exigence DGI, SFE 1.5) : assurez-vous\n"
+"            qu'une personne de l'équipe pense bien à normaliser chaque facture avant de la remettre au client."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_search_view_fyscalys
+msgid "Sans groupe DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_dgi_type__ser
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_product_type__service
+msgid "Service"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move_send.py:0
+msgid ""
+"Seul un administrateur « Normalisation DGI » peut renvoyer une facture à "
+"vérifier."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Seules les devises proposées par Fyscalys sont proposées sur les factures et"
+" avoirs clients."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__choice_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__company_id
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Société"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_company_name
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_company_name
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_company_wizard_view_form
+msgid "Société Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_fyscalys_company_choice
+msgid "Société Fyscalys ouverte à la clé partenaire"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "Société créée, administrateur : %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid ""
+"Société créée. %s avait déjà un compte Fyscalys : il en devient "
+"l'administrateur."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid ""
+"Société créée. Un lien pour choisir son mot de passe a été envoyé à %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Suit le type de produit (onglet Informations générales)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_number_separator
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_number_separator
+msgid "Séparateur du numéro DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_number_separator
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_number_separator
+msgid ""
+"Séparateur entre le préfixe, l'année et le numéro du document envoyé à la "
+"DGI (rn), ex. « INV-2026-00027 »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_dgi_vat
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_dgi_vat
+msgid "TVA DGI (FC)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_rate_info
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_rate_info
+msgid "Taux appliqué"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_rate_mode__normalization
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_rate_mode__normalization
+msgid "Taux d'Odoo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Taux d'Odoo (devises)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_company__fyscalys_rate_mode
+#: model:ir.model.fields,help:fyscalys_sfe.field_res_config_settings__fyscalys_rate_mode
+msgid ""
+"Taux d'Odoo : celui de la table des taux d'Odoo à la date de la facture "
+"(Comptabilité › Configuration › Devises), verrouillé sur la facture. Taux de"
+" l'opérateur : saisi à la main sur chaque facture."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_rate_mode
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_rate_mode
+msgid ""
+"Taux d'Odoo : taux de la table des taux d'Odoo à la date de la facture, "
+"verrouillé. Taux de l'opérateur : saisi à la main sur la facture. La "
+"comptabilité et la DGI utilisent le même taux."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_tax_group__percent
+msgid "Taux de TVA (%)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_rate_mode__operator
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_rate_mode__operator
+msgid "Taux de l'opérateur"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Taux de la DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_rate_mode
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_rate_mode
+msgid "Taux de la facture"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_rate_mode
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_rate_mode
+msgid "Taux des factures"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Taux des factures en devise"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid "Taux manuel"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Taux manuel : la DGI demande un taux proche du taux moyen de la BCC (à 1 % "
+"près)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid ""
+"Taux saisi par l'opérateur : la DGI demande un taux proche du taux moyen de "
+"la BCC (à 1 % près)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model,name:fyscalys_sfe.model_account_tax
+msgid "Tax"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_dgi_type__tax
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__product_template__fyscalys_product_type__tax
+msgid "Taxe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_tax__fyscalys_specific
+msgid "Taxe spécifique DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_tax__fyscalys_specific
+msgid ""
+"Taxe transmise à la DGI comme taxe spécifique de la ligne (montant et taux)."
+" La TVA s'applique sur le HT augmenté de cette taxe : cochez « Affecte la "
+"base des taxes suivantes » et placez-la avant la TVA. Les retenues et taxes "
+"déductibles ne sont pas transmises."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Taxes de vente"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_specific_tax_ids
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_specific_tax_ids
+msgid "Taxes spécifiques"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.actions.act_window,name:fyscalys_sfe.action_fyscalys_specific_tax
+#: model:ir.ui.menu,name:fyscalys_sfe.menu_fyscalys_specific_tax
+msgid "Taxes spécifiques DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_product__fyscalys_specific_tax_ids
+#: model:ir.model.fields,help:fyscalys_sfe.field_product_template__fyscalys_specific_tax_ids
+msgid ""
+"Taxes spécifiques transmises à la DGI (montant et taux), ajoutées aux taxes "
+"de vente ; la TVA s'applique sur le HT augmenté de ces taxes."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "Tester la connexion"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Total"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_dgi_total
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_dgi_total
+msgid "Total DGI (FC)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_gap
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_gap
+msgid "Total DGI moins total d'Odoo, tous deux en CDF, après normalisation."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__template_type
+msgid "Type"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_dgi_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_dgi_type
+msgid "Type DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.product_template_form_view_fyscalys
+msgid "Type Odoo"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid "Type Odoo « Biens », type DGI « %s » : vérifiez le type de produit."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"Type Odoo « Service », type DGI « Bien » : vérifiez le type de produit."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Type d'avoir (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__fyscalys_client_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_users__fyscalys_client_type
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_partner_form_fyscalys
+msgid "Type de client DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__fyscalys_person_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_users__fyscalys_person_type
+msgid "Type de client DGI "
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_partner__fyscalys_company_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_users__fyscalys_company_type
+msgid "Type de client DGI  "
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_dgi_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_dgi_type
+msgid "Type de document DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_reference_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_reference_type
+msgid "Type de facture d'avoir"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move_reversal__fyscalys_reference_type
+msgid "Type de facture d'avoir (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_product_type
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_product_type
+msgid "Type de produit"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_bank_statement_line__fyscalys_dgi_type
+#: model:ir.model.fields,help:fyscalys_sfe.field_account_move__fyscalys_dgi_type
+msgid "Type envoyé à la DGI (vente, acompte, avoir ; à l'exportation ou non)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_wizard__phone
+msgid "Téléphone"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_uid
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_uid
+msgid "UID DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "URL de l'API"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_company__fyscalys_api_url
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_res_config_settings__fyscalys_api_url
+msgid "URL de l'API Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "USD"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_outlet.py:0
+msgid ""
+"Une caisse enregistrée chez Fyscalys ne se supprime pas (l'historique des "
+"ventes y renvoie) : archivez-la."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/res_config_settings.py:0
+msgid ""
+"Une facture validée mais pas encore normalisée n'a ni code DEF/DGI ni QR. La"
+" remettre au client va à l'encontre des règles de la DGI (SFE 1.5) : la "
+"facture n'a pas de valeur fiscale et l'entreprise s'expose à des sanctions. "
+"Laissez ce contrôle actif, sauf besoin ponctuel et maîtrisé."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "Une ligne sans article doit au moins avoir un libellé."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid ""
+"Une seule source : les taux d'Odoo (Comptabilité › Configuration › Devises),"
+" chargés depuis la DGI ou saisis. Sur la facture, le taux d'Odoo du jour "
+"(verrouillé) ou un taux saisi par l'opérateur."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid ""
+"Une société de NIF %s est déjà ouverte à votre clé : choisissez-la au lieu "
+"de la créer."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.actions.act_window,help:fyscalys_sfe.action_fyscalys_specific_tax
+msgid ""
+"Une taxe spécifique (par ex. 5 % non déductible) est transmise à la DGI avec son montant et son taux.\n"
+"        La TVA s'applique sur le HT augmenté de cette taxe. Ajoutez-la ensuite aux articles, onglet Normalisation DGI."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:res.groups,name:fyscalys_sfe.group_fyscalys_user
+msgid "Utilisateur"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,help:fyscalys_sfe.field_fyscalys_outlet__user_id
+msgid ""
+"Utilisateur qui facture sur cette caisse : ses factures prennent cette "
+"caisse par défaut."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Vendeur : NIF"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__reference_version
+msgid "Version HTML de référence"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_payment_method__virement
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_payment_method__virement
+msgid "Virement"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Vérifier auprès de Fyscalys"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_form
+msgid "Vérifier le jeton"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_company_choice__wizard_id
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_template_choice__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__res_company__fyscalys_number_separator__underscore
+msgid "_ (souligné)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "caisse(s)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid "clé partenaire inconnue ou révoquée"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/fyscalys_client.py:0
+msgid "droit manquant sur la clé partenaire"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__fyscalys_outlet__device_mode__e_mcf
+msgid "e-MCF"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "e-mail"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.fyscalys_outlet_view_form
+msgid "ex. Caisse Gombe"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "fournie par Fyscalys (production ou test)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "le NIF (obligatoire pour ce type de client)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "le nom"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid "le type de client DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "nom"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "prénom"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "raison sociale"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "régime fiscal"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_move.py:0
+msgid ""
+"« %(line)s » : %(qty)s demandé(s), il reste %(remaining)s à rembourser sur "
+"%(origin)s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"« %(product)s » : le groupe DGI %(group)s est réservé aux articles de type "
+"Taxe."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid ""
+"« %(product)s » : un article de type Taxe n'accepte que les groupes DGI "
+"d'articles de type taxe (%(groups)s)."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_tax.py:0
+msgid ""
+"« %(tax)s » : le groupe DGI %(group)s impose une taxe en pourcentage de "
+"%(rate)s %%."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_tax.py:0
+msgid "« %(tax)s » : le groupe DGI %(group)s n'est plus servi par Fyscalys."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_tax.py:0
+msgid ""
+"« %s » : une taxe est soit la TVA d'un groupe DGI, soit une taxe spécifique,"
+" pas les deux."
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/account_tax.py:0
+msgid ""
+"« %s » : une taxe spécifique DGI entre dans la base de la TVA. Cochez « "
+"Affecte la base des taxes suivantes »."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "· Avoir :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "· DUPLICATA"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "· Facture de base :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.res_config_settings_view_form_fyscalys
+msgid "· NIF"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "· RCCM"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "· code DEF/DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_state__to_send
+msgid "À normaliser"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/wizard/fyscalys_company_wizard.py:0
+msgid "À renseigner : %s."
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields.selection,name:fyscalys_sfe.selection__account_move__fyscalys_state__check
+msgid "À vérifier"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_gap
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_gap
+msgid "Écart Odoo / DGI (FC)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_gap_estimate
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_gap_estimate
+msgid "Écart prévu (FC)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.view_move_form_fyscalys
+msgid "Écart prévu de"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_ir_actions_report__fyscalys_dgi_stamp
+msgid "Éléments DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.actions.report,name:fyscalys_sfe.action_report_dgi_annex
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.report_dgi_annex
+msgid "Éléments de sécurité DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_product__fyscalys_price_equivalence
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_product_template__fyscalys_price_equivalence
+msgid "Équivalence"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model_terms:ir.ui.view,arch_db:fyscalys_sfe.dgi_block
+msgid "Équivalent :"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_dgi_cur_total
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_dgi_cur_total
+msgid "Équivalent USD (DGI)"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_bank_statement_line__fyscalys_state
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_account_move__fyscalys_state
+msgid "État DGI"
+msgstr ""
+
+#. module: fyscalys_sfe
+#: model:ir.model.fields,field_description:fyscalys_sfe.field_fyscalys_outlet__token_state
+msgid "État du jeton"
+msgstr ""
+
+#. module: fyscalys_sfe
+#. odoo-python
+#: code:addons/fyscalys_sfe/models/product_template.py:0
+msgid "≈ %(amount)s (1 %(unit)s = %(rate)s, taux du %(date)s)"
+msgstr ""

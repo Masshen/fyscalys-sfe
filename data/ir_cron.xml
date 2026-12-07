@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="cron_fyscalys_retry" model="ir.cron">
+    <field name="name">Fyscalys : reprise des normalisations DGI</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_fyscalys_retry()</field>
+    <field name="interval_number">10</field>
+    <field name="interval_type">minutes</field>
+  </record>
+  <record id="cron_fyscalys_dgi_rates" model="ir.cron">
+    <field name="name">Fyscalys : taux de change de la DGI</field>
+    <field name="model_id" ref="base.model_res_company"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_fyscalys_dgi_rates()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+  </record>
+</odoo>

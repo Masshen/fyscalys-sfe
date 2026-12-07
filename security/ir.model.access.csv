@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fyscalys_outlet_user,fyscalys.outlet utilisateur,model_fyscalys_outlet,group_fyscalys_user,1,0,0,0
+access_fyscalys_outlet_manager,fyscalys.outlet administrateur,model_fyscalys_outlet,group_fyscalys_manager,1,1,1,1
+access_fyscalys_company_wizard,fyscalys.company.wizard,model_fyscalys_company_wizard,base.group_system,1,1,1,1
+access_fyscalys_company_choice,fyscalys.company.choice,model_fyscalys_company_choice,base.group_system,1,1,1,1
+access_fyscalys_template_wizard,fyscalys.template.wizard,model_fyscalys_template_wizard,base.group_system,1,1,1,1
+access_fyscalys_template_choice,fyscalys.template.choice,model_fyscalys_template_choice,base.group_system,1,1,1,1
+access_fyscalys_instant_warning_wizard,fyscalys.instant.warning.wizard,model_fyscalys_instant_warning_wizard,base.group_system,1,1,1,1
+access_fyscalys_tax_group_user,fyscalys.tax.group utilisateur,model_fyscalys_tax_group,group_fyscalys_user,1,0,0,0
+access_fyscalys_tax_group_all,fyscalys.tax.group lecture,model_fyscalys_tax_group,base.group_user,1,0,0,0
+access_fyscalys_tax_group_manager,fyscalys.tax.group administrateur,model_fyscalys_tax_group,group_fyscalys_manager,1,1,1,0

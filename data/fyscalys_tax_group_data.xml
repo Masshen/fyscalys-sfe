@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Groupes intégrés, à l'installation et à chaque mise à jour, tant qu'ils ne sont pas rechargés depuis l'API. -->
+  <function model="fyscalys.tax.group" name="_ensure_builtin"/>
+</odoo>

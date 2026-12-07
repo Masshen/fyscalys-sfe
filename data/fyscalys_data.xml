@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Code des articles créés à partir d'une ligne à simple libellé (SFE 1.6). -->
+  <record id="seq_fyscalys_article" model="ir.sequence">
+    <field name="name">Articles créés pour la DGI</field>
+    <field name="code">fyscalys.article</field>
+    <field name="prefix">ART-</field>
+    <field name="padding">5</field>
+    <field name="company_id" eval="False"/>
+  </record>
+  <!-- Quantités à 3 décimales si une société normalise déjà ses factures (SFE 5.1). -->
+  <function model="res.company" name="_fyscalys_ensure_precision"/>
+  <!-- Type de client DGI accordé à « Personne » / « Société » (PP, PC, PL / PM, AO). -->
+  <function model="res.partner" name="_fyscalys_fix_client_types"/>
+</odoo>
