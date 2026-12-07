@@ -107,13 +107,20 @@
               <field name="fyscalys_state" widget="badge"
                      decoration-success="fyscalys_state == 'done'" decoration-danger="fyscalys_state == 'error'"
                      decoration-warning="fyscalys_state in ('to_send', 'pending', 'sending', 'check')"/>
-              <!-- Modifiable seulement par un administrateur « Normalisation DGI » : un simple utilisateur
-                   pouvait sinon choisir la caisse d'un autre dans ce champ (refusé seulement à la validation,
-                   trop tard) ; il la voit mais ne peut la changer qu'en facturant (voir _compute_fyscalys_outlet_id). -->
+              <!-- Un administrateur « Normalisation DGI » choisit n'importe quelle caisse de la société.
+                   Un simple utilisateur (qui peut aussi cliquer « Normaliser (DGI) », voir plus bas) ne
+                   doit pas pouvoir choisir la caisse d'un autre (refusé seulement à la validation, trop
+                   tard, d'où la restriction) — mais il doit rester capable de choisir SA PROPRE caisse,
+                   sans quoi une facture dont la caisse n'a pas pu être résolue automatiquement (vendeur
+                   différent de lui, facture créée par quelqu'un d'autre) le bloquerait sans recours,
+                   le champ étant réservé à un administrateur (régression du 07/12/2026, corrigée le
+                   même jour après un test réel). Le domaine, pas la modifiabilité, fait la différence. -->
               <field name="fyscalys_outlet_id" options="{'no_create': True}"
                      readonly="fyscalys_state in ('pending', 'done')"
                      groups="fyscalys_sfe.group_fyscalys_manager"/>
-              <field name="fyscalys_outlet_id" options="{'no_create': True}" readonly="1"
+              <field name="fyscalys_outlet_id" options="{'no_create': True}"
+                     readonly="fyscalys_state in ('pending', 'done')"
+                     domain="[('user_id', '=', uid)]"
                      groups="!fyscalys_sfe.group_fyscalys_manager"/>
               <field name="fyscalys_dgi_type"/>
               <field name="fyscalys_invoice_number"/>
