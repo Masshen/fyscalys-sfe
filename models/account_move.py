@@ -683,6 +683,11 @@ class AccountMove(models.Model):
         """Facture d'acompte (FT, ET) : celle qu'Odoo reconnaît comme acompte (module Ventes)."""
         return self.move_type == "out_invoice" and self._is_downpayment()
 
+    def _fyscalys_isf_code(self):
+        """Code ISF du logiciel, déclaré à la DGI (constante, voir fyscalys_client.ISF) — pour
+        l'impression (exigence DGI, déjà présent sur le portail de vérification de la DGI)."""
+        return fyscalys_client.ISF
+
     def _fyscalys_cur_rate(self, date):
         """Cours envoyé à la DGI : le taux de la facture vers le CDF ; en CDF, le cours du dollar vers
         le CDF (taux de normalisation ou d'Odoo selon le mode), pour l'équivalent en USD (cas de recette
