@@ -1,6 +1,6 @@
 {
     "name": "Fyscalys SFE – Facture normalisée DGI (RDC)",
-    "version": "18.0.1.25.0",
+    "version": "18.0.1.26.0",
     "summary": "Factures, avoirs et acomptes normalisés DGI (RDC, e-MCF) : code DEF/DGI et QR sur vos factures Odoo",
     "description": """
 Fyscalys SFE pour Odoo
