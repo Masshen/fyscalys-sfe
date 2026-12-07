@@ -41,6 +41,11 @@ puis recopiez le dossier et mettez à jour **tous** les modules installés
 (`-u all`, pas seulement `fyscalys_sfe`) pour que les éventuelles nouvelles colonnes
 soient bien créées en base.
 
+## Documentation
+
+4 guides PDF, téléchargeables sans compte GitHub : **[voir la page documentation](docs/README.md)**
+(cours complet, guide de référence, installation, QR code).
+
 ## Prérequis
 
 - Un abonnement Fyscalys SFE actif et une clé partenaire délivrée par Fyscalys.
