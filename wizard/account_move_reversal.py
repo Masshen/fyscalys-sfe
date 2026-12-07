@@ -16,9 +16,12 @@ class AccountMoveReversal(models.TransientModel):
 
     @api.depends("move_ids")
     def _compute_fyscalys_required(self):
+        # Seulement si la facture extournée a réellement été normalisée : sinon, rien n'est connu de la
+        # DGI à corriger, annuler ou reprendre — l'avoir se crée comme un avoir Odoo ordinaire (décision
+        # du 07/12/2026, demande du DAF).
         for wizard in self:
             wizard.fyscalys_required = any(m.move_type == "out_invoice" and m.company_id.fyscalys_company_id
-                                           for m in wizard.move_ids)
+                                           and m.fyscalys_state == "done" for m in wizard.move_ids)
 
     def _prepare_default_reversal(self, move):
         values = super()._prepare_default_reversal(move)

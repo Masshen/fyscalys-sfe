@@ -36,15 +36,19 @@
       <!-- Avoir client : type de facture d'avoir DGI et facture d'origine, en haut du formulaire. -->
       <xpath expr="//group[@id='header_left_group']/field[@name='partner_shipping_id']" position="after">
         <field name="fyscalys_enabled" invisible="1"/>
+        <field name="fyscalys_reference_type_applicable" invisible="1"/>
         <field name="fyscalys_payment_method" invisible="move_type != 'out_invoice' or not fyscalys_enabled"
                readonly="state != 'draft'" required="move_type == 'out_invoice' and fyscalys_enabled and state == 'draft'"/>
+        <!-- Type d'avoir (DGI) et facture d'origine : seulement si la facture extournée a réellement été
+             normalisée (ou s'il n'y en a pas, cas RRR libre) — un avoir sur une facture jamais envoyée à
+             la DGI n'a rien à lui corriger, annuler ni reprendre (décision du 07/12/2026, demande du DAF). -->
         <field name="fyscalys_reference_type" string="Type d'avoir (DGI)"
-               invisible="move_type != 'out_refund' or not fyscalys_enabled"
-               required="move_type == 'out_refund' and fyscalys_enabled and state == 'draft'"
+               invisible="move_type != 'out_refund' or not fyscalys_reference_type_applicable"
+               required="move_type == 'out_refund' and fyscalys_reference_type_applicable and state == 'draft'"
                readonly="state != 'draft'"/>
         <field name="reversed_entry_id" string="Facture d'origine"
-               invisible="move_type != 'out_refund' or not fyscalys_enabled or fyscalys_reference_type in (False, 'RRR')"
-               required="move_type == 'out_refund' and fyscalys_enabled and state == 'draft' and fyscalys_reference_type not in (False, 'RRR')"
+               invisible="move_type != 'out_refund' or not fyscalys_reference_type_applicable or fyscalys_reference_type in (False, 'RRR')"
+               required="move_type == 'out_refund' and fyscalys_reference_type_applicable and state == 'draft' and fyscalys_reference_type not in (False, 'RRR')"
                readonly="state != 'draft'" options="{'no_create': True}"
                domain="[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('fyscalys_state', '=', 'done'), ('commercial_partner_id', '=', commercial_partner_id)]"/>
       </xpath>

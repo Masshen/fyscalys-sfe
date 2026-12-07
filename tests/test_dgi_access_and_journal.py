@@ -49,6 +49,41 @@ class TestDgiAccessGroup(FyscalysTestCommon):
         self.assertEqual(move.fyscalys_state, "done")
         self.assertTrue(move.fyscalys_code)
 
+    def test_non_privileged_user_can_post_with_incomplete_dgi_data(self):
+        """Décision du 07/12/2026 (demande du DAF) : un facturier sans le groupe DGI ne doit être bloqué
+        par aucun contrôle de complétude DGI à la validation — client sans NIF ici. La facture se valide
+        normalement et échoue ensuite en arrière-plan (« En erreur »), invisible pour lui."""
+        basic = new_test_user(self.env, login="fyscalys_basic_invoicer_3", groups="account.group_account_invoice")
+        self.assertFalse(basic.has_group("fyscalys_sfe.group_fyscalys_user"))
+        self.env["fyscalys.outlet"].with_context(fyscalys_no_push=True).create({
+            "name": "Caisse du facturier basique 3", "company_id": self.env.company.id,
+            "user_id": basic.id, "mcf_token": fake_mcf_token(),
+        })
+        partner_no_nif = self.env["res.partner"].create(
+            {"name": "Client sans NIF (facturier non privilégié)", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self.env["account.move"].with_user(basic).create({
+            "move_type": "out_invoice", "partner_id": partner_no_nif.id, "invoice_date": fields.Date.today(),
+            "invoice_line_ids": [(0, 0, {"product_id": self.product.id, "quantity": 1, "price_unit": 1000.0})],
+        })
+        def _unexpected_call(*args, **kwargs):
+            raise AssertionError("fyscalys_client.normalize ne doit pas être appelé : le NIF manquant "
+                                 "doit être détecté localement, avant tout envoi.")
+
+        with patch.object(fc, "normalize", _unexpected_call):
+            move.action_post()  # ne lève pas, contrairement à un utilisateur du groupe DGI (même client).
+        self.assertEqual(move.state, "posted")
+        self.assertEqual(move.fyscalys_state, "error")
+        self.assertIn("NIF", move.fyscalys_error)
+
+    def test_privileged_user_still_blocked_by_incomplete_dgi_data(self):
+        """Même client sans NIF, mais validé par un utilisateur du groupe DGI : toujours bloquant,
+        comme avant (régression de `test_invoice_on_eligible_journal_still_requires_nif`)."""
+        partner_no_nif = self.env["res.partner"].create(
+            {"name": "Client sans NIF (utilisateur DGI)", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self._create_invoice([(1, 1000)], partner=partner_no_nif)
+        with self.assertRaises(UserError):
+            move.action_post()
+
 
 @tagged("post_install", "-at_install")
 class TestDgiDeferOutletChoice(FyscalysTestCommon):
@@ -111,3 +146,52 @@ class TestDgiJournalEligibility(FyscalysTestCommon):
         move.action_post()
         # Ne doit pas lever, contrairement à une facture d'un journal soumis, restée « À normaliser ».
         self.env["ir.actions.report"]._pre_render_qweb_pdf("account.account_invoices", res_ids=move.ids)
+
+
+@tagged("post_install", "-at_install")
+class TestDgiCreditNoteOnUnnormalizedOrigin(FyscalysTestCommon):
+    """Décision du 07/12/2026 (demande du DAF) : un avoir sur une facture jamais normalisée n'a rien à
+    corriger, annuler ni reprendre auprès de la DGI — il se crée comme un avoir Odoo ordinaire, sans type
+    d'avoir (DGI) exigé ni affiché, et reste hors du circuit de normalisation."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # L'origine reste « À normaliser », jamais envoyée (normalisation manuelle).
+        cls.env.company.fyscalys_instant_normalization = False
+
+    def test_wizard_does_not_require_dgi_type(self):
+        origin = self._create_invoice([(1, 1000)])
+        origin.action_post()
+        self.assertEqual(origin.fyscalys_state, "to_send")
+
+        reversal = self.env["account.move.reversal"].with_context(
+            active_model="account.move", active_ids=origin.ids
+        ).create({"journal_id": origin.journal_id.id})
+        self.assertFalse(reversal.fyscalys_required,
+                         "Le type d'avoir (DGI) ne doit pas être exigé : la facture d'origine n'a jamais été normalisée.")
+        avoir = self.env["account.move"].browse(reversal.refund_moves()["res_id"])  # ne doit pas lever.
+        self.assertFalse(avoir.fyscalys_reference_type)
+        self.assertFalse(avoir.fyscalys_reference_type_applicable)
+
+        def _unexpected_call(*args, **kwargs):
+            raise AssertionError("fyscalys_client.normalize ne doit pas être appelé : cet avoir est hors du "
+                                 "circuit DGI (origine jamais normalisée, aucun type choisi).")
+
+        with patch.object(fc, "normalize", _unexpected_call):
+            avoir.action_post()
+        self.assertEqual(avoir.state, "posted")
+        self.assertFalse(avoir.fyscalys_state, "Un avoir sur une origine non normalisée reste hors du circuit DGI.")
+
+    def test_explicit_type_still_blocks_if_origin_not_normalized(self):
+        """Un type choisi malgré tout (ex. depuis le formulaire) reste traité normalement : le contrôle
+        d'origine normalisée s'applique toujours (comme avant, voir
+        test_normalization.test_credit_note_against_unnormalized_origin_blocked)."""
+        origin = self._create_invoice([(1, 1000)])
+        origin.action_post()
+        reversal = self.env["account.move.reversal"].with_context(
+            active_model="account.move", active_ids=origin.ids
+        ).create({"journal_id": origin.journal_id.id, "fyscalys_reference_type": "COR"})
+        avoir = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
+        with self.assertRaises(UserError):
+            avoir.action_post()

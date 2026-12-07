@@ -40,7 +40,17 @@ class AccountMove(models.Model):
     def _fyscalys_to_normalize(self):
         return self.filtered(lambda m: m.move_type in TYPE_MAP and m.company_id.fyscalys_company_id
                              and m.journal_id.fyscalys_ok
-                             and not m.fyscalys_code and m.fyscalys_state not in ("sending", "check", "pending", "done"))
+                             and not m.fyscalys_code and m.fyscalys_state not in ("sending", "check", "pending", "done")
+                             # Un avoir SANS type choisi, sur une facture jamais normalisée, n'a rien à corriger,
+                             # annuler ni reprendre auprès de la DGI (décision du 07/12/2026, demande du DAF) :
+                             # il reste hors du circuit DGI, comme une facture d'un journal exclu (fyscalys_state
+                             # reste vide). Un type choisi malgré tout (ex. depuis le formulaire) reste traité
+                             # normalement, et bloque comme avant si l'origine n'est finalement pas normalisée
+                             # (_fyscalys_check_refund). Si l'origine finit par être normalisée après coup, cet
+                             # avoir sans type n'est pas repris automatiquement : il faut le renvoyer à la main
+                             # (connu, pas un comportement attendu fréquent).
+                             and (m.move_type != "out_refund" or m.fyscalys_reference_type
+                                  or not m.reversed_entry_id or m.reversed_entry_id.fyscalys_state == "done"))
 
     def _fyscalys_precheck(self, check_outlet=True):
         """Contrôles bloquants avant validation : la demande doit être complète, et la caisse aussi,
@@ -74,13 +84,19 @@ class AccountMove(models.Model):
 
     def _post(self, soft=True):
         candidates = self._fyscalys_to_normalize()
-        # Les contrôles (client, articles, taux) ont toujours lieu à la validation, que l'envoi soit instantané
-        # ou non : une facture non normalisable ne doit pas rester bloquée après coup sans recours. La caisse
-        # aussi, sauf pour une société en « choix de la caisse après validation » (check_outlet=False) : elle
-        # sera choisie ensuite par un administrateur « Normalisation DGI », avant l'envoi (pas avant la validation).
-        deferred = candidates.filtered(lambda m: m.company_id.fyscalys_defer_outlet_choice)
-        (candidates - deferred)._fyscalys_precheck()
-        deferred._fyscalys_precheck(check_outlet=False)
+        # Les contrôles de complétude DGI (client, articles, taux, caisse) ne bloquent la validation que pour
+        # un utilisateur du groupe « Normalisation DGI » (décision du 07/12/2026, demande du DAF : un facturier
+        # sans ce groupe ne doit voir ni bouton, ni onglet, ni blocage lié à la DGI — il facture normalement).
+        # Un facturier sans le groupe peut donc valider une facture dont les données DGI sont incomplètes : elle
+        # reste candidate à la normalisation, qui échouera proprement en arrière-plan (état « En erreur »,
+        # invisible pour lui) jusqu'à ce qu'un utilisateur du groupe la corrige et la renvoie (bouton
+        # « Normaliser (DGI) », qui relance ce même contrôle et affiche alors l'erreur précise).
+        if self.env.user.has_group("fyscalys_sfe.group_fyscalys_user"):
+            # La caisse aussi, sauf pour une société en « choix de la caisse après validation »
+            # (check_outlet=False) : elle sera choisie ensuite par un administrateur, avant l'envoi.
+            deferred = candidates.filtered(lambda m: m.company_id.fyscalys_defer_outlet_choice)
+            (candidates - deferred)._fyscalys_precheck()
+            deferred._fyscalys_precheck(check_outlet=False)
         posted = super()._post(soft=soft)
         to_send = (posted & candidates)._fyscalys_to_normalize()
         if to_send:
@@ -147,6 +163,11 @@ class AccountMove(models.Model):
         if self.fyscalys_state not in ("to_send", "error") or self.fyscalys_code:
             return
         try:
+            # Rejoue les contrôles de complétude ici, pas seulement à la validation : un facturier sans
+            # le groupe DGI n'en a pas été bloqué (voir _post), donc ils n'ont peut-être encore jamais
+            # été faits pour cette facture. C'est ici, au moment réel de l'envoi, que l'erreur précise
+            # (champ manquant) doit être enregistrée — jamais une demande incomplète envoyée telle quelle.
+            self._fyscalys_precheck()
             payload, token = self._fyscalys_payload(), self._fyscalys_token()
         except UserError as e:
             self.write({"fyscalys_state": "error", "fyscalys_error": str(e), "fyscalys_attempts": self.fyscalys_attempts + 1})

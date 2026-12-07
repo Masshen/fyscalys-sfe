@@ -138,6 +138,7 @@ class AccountMove(models.Model):
         help="Nature de l'avoir exigée par la DGI et imprimée sur l'avoir. Correction, annulation et reprise : "
              "articles de la facture d'origine, à son prix, dans la limite des quantités restantes, même devise "
              "et même taux. RRR (remise, ristourne, rabais) : pas de facture de référence, lignes libres.")
+    fyscalys_reference_type_applicable = fields.Boolean(compute="_compute_fyscalys_reference_type_applicable")
 
     @api.depends("company_id", "move_type")
     def _compute_fyscalys_payment_method(self):
@@ -152,6 +153,16 @@ class AccountMove(models.Model):
         for move in self:
             move.fyscalys_enabled = move.move_type in TYPE_MAP and bool(move.company_id.fyscalys_company_id) \
                 and move.journal_id.fyscalys_ok
+
+    @api.depends("move_type", "fyscalys_enabled", "reversed_entry_id", "reversed_entry_id.fyscalys_state")
+    def _compute_fyscalys_reference_type_applicable(self):
+        """Le type d'avoir (DGI) n'a de sens que si la facture extournée a réellement été normalisée (ou
+        qu'il n'y en a pas, cas RRR libre) : décision du 07/12/2026, demande du DAF. Un avoir sur une
+        facture jamais envoyée à la DGI n'a rien à corriger, annuler ni reprendre auprès d'elle — il se
+        crée comme un avoir Odoo ordinaire, sans classification ni mention DGI exigées."""
+        for move in self:
+            move.fyscalys_reference_type_applicable = move.move_type == "out_refund" and move.fyscalys_enabled \
+                and (not move.reversed_entry_id or move.reversed_entry_id.fyscalys_state == "done")
 
     # Caisse de l'utilisateur connecté (celui qui facture réellement), sinon celle du vendeur
     # (invoice_user_id suit par défaut le vendeur du client, pas forcément l'utilisateur connecté),
