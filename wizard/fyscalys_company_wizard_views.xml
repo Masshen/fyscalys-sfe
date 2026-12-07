@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="fyscalys_company_wizard_view_form" model="ir.ui.view">
+    <field name="name">fyscalys.company.wizard.form</field>
+    <field name="model">fyscalys.company.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Société Fyscalys">
+        <field name="company_id" invisible="1"/>
+        <field name="can_create" invisible="1"/>
+        <field name="choice_ids" invisible="1"/>
+        <field name="mode" widget="radio" options="{'horizontal': true}"/>
+        <div class="alert alert-info mt-2" role="alert" invisible="mode != 'link' or choice_ids">
+          Aucune société n'est encore ouverte à cette clé partenaire.
+        </div>
+        <group invisible="mode != 'link'">
+          <field name="choice_id" options="{'no_create': True, 'no_open': True}" required="mode == 'link'"/>
+        </group>
+        <div invisible="mode != 'create'">
+          <div class="alert alert-warning mt-2" role="alert" invisible="can_create">
+            Cette clé partenaire ne peut pas créer de société (droit manquant ou quota atteint). Contactez Fyscalys.
+          </div>
+          <p class="text-muted mt-2" invisible="not quota_info"><field name="quota_info" class="d-inline"/></p>
+          <group invisible="not can_create">
+            <group string="Société">
+              <field name="company_name" required="mode == 'create'"/>
+              <field name="nif" required="mode == 'create'"/>
+              <field name="rccm"/>
+              <field name="nat"/>
+              <field name="tax_regime" required="mode == 'create'"/>
+              <field name="address"/>
+            </group>
+            <group string="Administrateur">
+              <field name="first_name" required="mode == 'create'"/>
+              <field name="last_name" required="mode == 'create'"/>
+              <field name="email" widget="email" required="mode == 'create'"/>
+              <field name="phone" widget="phone"/>
+              <field name="password" password="True"/>
+            </group>
+          </group>
+        </div>
+        <footer>
+          <button name="action_link" type="object" string="Lier cette société" class="btn-primary" invisible="mode != 'link'"/>
+          <button name="action_create" type="object" string="Créer la société" class="btn-primary"
+                  invisible="mode != 'create' or not can_create"/>
+          <button special="cancel" string="Annuler" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- Fenêtre « Avoir » : type de facture d'avoir DGI, obligatoire pour une facture à normaliser. -->
+  <record id="view_account_move_reversal_fyscalys" model="ir.ui.view">
+    <field name="name">account.move.reversal.form.fyscalys</field>
+    <field name="model">account.move.reversal</field>
+    <field name="inherit_id" ref="account.view_account_move_reversal"/>
+    <field name="arch" type="xml">
+      <field name="reason" position="before">
+        <field name="fyscalys_required" invisible="1"/>
+        <field name="fyscalys_reference_type" invisible="not fyscalys_required" required="fyscalys_required"
+               widget="radio"/>
+      </field>
+    </field>
+  </record>
+</odoo>

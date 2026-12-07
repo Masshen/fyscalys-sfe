@@ -1,0 +1,113 @@
+"""Trois demandes du DAF d'un client (07/12/2026), construites comme des réglages optionnels par
+société (pas un comportement imposé) : groupe d'accès réellement restreint (pas automatique pour tout
+facturier), choix de la caisse après validation, et exclusion par journal comptable."""
+from unittest.mock import patch
+
+from odoo import fields
+from odoo.exceptions import UserError
+from odoo.tests import new_test_user, tagged
+
+from odoo.addons.fyscalys_sfe.models import fyscalys_client as fc
+
+from .common import FyscalysTestCommon, fake_mcf_token, fake_normalize
+
+
+@tagged("post_install", "-at_install")
+class TestDgiAccessGroup(FyscalysTestCommon):
+    """Le groupe « Normalisation DGI » (Utilisateur) n'est plus accordé automatiquement à tout
+    facturier : il doit être assigné explicitement. La normalisation continue de fonctionner pour un
+    facturier qui ne l'a pas — seul l'affichage (onglet, bandeaux, bouton) lui est caché."""
+
+    def test_invoicing_group_no_longer_implies_dgi_user(self):
+        basic = new_test_user(self.env, login="fyscalys_basic_invoicer", groups="account.group_account_invoice")
+        self.assertFalse(basic.has_group("fyscalys_sfe.group_fyscalys_user"),
+                         "Un simple facturier ne doit plus avoir le groupe DGI automatiquement (régression du 07/12/2026).")
+
+    def test_account_manager_still_implies_dgi_manager(self):
+        manager = new_test_user(self.env, login="fyscalys_accountant_manager", groups="account.group_account_manager")
+        self.assertTrue(manager.has_group("fyscalys_sfe.group_fyscalys_manager"))
+        self.assertTrue(manager.has_group("fyscalys_sfe.group_fyscalys_user"))
+
+    def test_non_privileged_user_can_post_and_normalize(self):
+        """Un facturier sans le groupe DGI valide et normalise normalement, sur sa propre caisse (pas
+        d'erreur d'accès : _compute_fyscalys_outlet_id, _fyscalys_check_outlet_rights, _fyscalys_token
+        doivent fonctionner en sudo, indépendamment du groupe de l'utilisateur courant)."""
+        basic = new_test_user(self.env, login="fyscalys_basic_invoicer_2", groups="account.group_account_invoice")
+        self.assertFalse(basic.has_group("fyscalys_sfe.group_fyscalys_user"))
+        self.env["fyscalys.outlet"].with_context(fyscalys_no_push=True).create({
+            "name": "Caisse du facturier basique", "company_id": self.env.company.id,
+            "user_id": basic.id, "mcf_token": fake_mcf_token(),
+        })
+        # Créée directement avec_user(basic) : fyscalys_outlet_id (stocké) doit se résoudre sur SA
+        # caisse dès la création, pas celle d'un autre récupérée après coup par with_user().
+        move = self.env["account.move"].with_user(basic).create({
+            "move_type": "out_invoice", "partner_id": self.partner.id, "invoice_date": fields.Date.today(),
+            "invoice_line_ids": [(0, 0, {"product_id": self.product.id, "quantity": 1, "price_unit": 1000.0})],
+        })
+        with patch.object(fc, "normalize", fake_normalize()):
+            move.action_post()
+        self.assertEqual(move.fyscalys_state, "done")
+        self.assertTrue(move.fyscalys_code)
+
+
+@tagged("post_install", "-at_install")
+class TestDgiDeferOutletChoice(FyscalysTestCommon):
+    """Société en « choix de la caisse après validation » : la validation ne contrôle plus la caisse,
+    qui doit être choisie ensuite (par un administrateur) avant l'envoi réel."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.company.fyscalys_defer_outlet_choice = True
+
+    def test_validation_succeeds_without_outlet(self):
+        move = self._create_invoice([(1, 1000)])
+        self.assertFalse(move.fyscalys_outlet_id, "La caisse ne doit jamais être résolue automatiquement en mode différé.")
+        move.action_post()
+        self.assertEqual(move.fyscalys_state, "to_send")
+        self.assertFalse(move.fyscalys_outlet_id)
+
+    def test_instant_normalization_waits_for_outlet_then_manual_send_works(self):
+        self.assertTrue(self.env.company.fyscalys_instant_normalization)
+        move = self._create_invoice([(1, 1000)])
+        move.action_post()
+        # Normalisation instantanée active, mais pas d'envoi automatique tant que la caisse manque.
+        self.assertEqual(move.fyscalys_state, "to_send")
+        move.fyscalys_outlet_id = self.outlet
+        with patch.object(fc, "normalize", fake_normalize()):
+            move.action_fyscalys_send()
+        self.assertEqual(move.fyscalys_state, "done")
+
+
+@tagged("post_install", "-at_install")
+class TestDgiJournalEligibility(FyscalysTestCommon):
+    """Un journal non soumis à la DGI (fyscalys_ok=False) exclut ses factures de tout le pipeline
+    Fyscalys, pas seulement de l'affichage : précontrôles, normalisation, blocage d'impression."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.other_journal = cls.company_data["default_journal_sale"].copy({"name": "Ventes sans TVA", "code": "VSANS"})
+        cls.other_journal.fyscalys_ok = False
+
+    def test_invoice_on_non_eligible_journal_is_never_touched(self):
+        # Client sans NIF : bloquerait la validation sur un journal soumis à la DGI (precheck), mais
+        # pas ici, puisque ce journal est exclu de tout le pipeline, précontrôle compris.
+        partner = self.env["res.partner"].create({"name": "Client sans NIF", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self._create_invoice([(1, 1000)], partner=partner, journal_id=self.other_journal.id)
+        move.action_post()
+        self.assertFalse(move.fyscalys_state)
+        self.assertFalse(move.fyscalys_enabled)
+
+    def test_invoice_on_eligible_journal_still_requires_nif(self):
+        partner = self.env["res.partner"].create({"name": "Client sans NIF 2", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self._create_invoice([(1, 1000)], partner=partner)
+        with self.assertRaises(UserError):
+            move.action_post()
+
+    def test_printing_not_blocked_on_non_eligible_journal(self):
+        partner = self.env["res.partner"].create({"name": "Client sans NIF 3", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self._create_invoice([(1, 1000)], partner=partner, journal_id=self.other_journal.id)
+        move.action_post()
+        # Ne doit pas lever, contrairement à une facture d'un journal soumis, restée « À normaliser ».
+        self.env["ir.actions.report"]._pre_render_qweb_pdf("account.account_invoices", res_ids=move.ids)

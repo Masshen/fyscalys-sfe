@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_tax_form_fyscalys" model="ir.ui.view">
+    <field name="name">account.tax.form.fyscalys</field>
+    <field name="model">account.tax</field>
+    <field name="inherit_id" ref="account.view_tax_form"/>
+    <field name="arch" type="xml">
+      <field name="tax_scope" position="after">
+        <field name="fyscalys_dgi_group" invisible="type_tax_use != 'sale' or fyscalys_specific"/>
+        <field name="fyscalys_specific" invisible="type_tax_use != 'sale' or fyscalys_dgi_group"/>
+      </field>
+    </field>
+  </record>
+  <record id="view_tax_tree_fyscalys" model="ir.ui.view">
+    <field name="name">account.tax.list.fyscalys</field>
+    <field name="model">account.tax</field>
+    <field name="inherit_id" ref="account.view_tax_tree"/>
+    <field name="arch" type="xml">
+      <field name="type_tax_use" position="after">
+        <field name="fyscalys_dgi_group" optional="show"/>
+        <field name="fyscalys_specific" optional="hide"/>
+      </field>
+    </field>
+  </record>
+
+  <!-- Taxes spécifiques DGI : taxes de vente qui entrent dans la base de la TVA, placées avant elle. -->
+  <record id="action_fyscalys_specific_tax" model="ir.actions.act_window">
+    <field name="name">Taxes spécifiques DGI</field>
+    <field name="res_model">account.tax</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('fyscalys_specific', '=', True)]</field>
+    <field name="context">{'default_fyscalys_specific': True, 'default_type_tax_use': 'sale', 'default_include_base_amount': True, 'default_sequence': 0}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Aucune taxe spécifique DGI</p>
+      <p>Une taxe spécifique (par ex. 5 % non déductible) est transmise à la DGI avec son montant et son taux.
+        La TVA s'applique sur le HT augmenté de cette taxe. Ajoutez-la ensuite aux articles, onglet Normalisation DGI.</p>
+    </field>
+  </record>
+
+  <menuitem id="menu_fyscalys_specific_tax" name="Taxes spécifiques DGI" action="action_fyscalys_specific_tax"
+            parent="account.account_invoicing_menu" sequence="92" groups="account.group_account_manager"/>
+</odoo>

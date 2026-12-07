@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Normalisation DGI active : type de client exigé (SFE 1.11), choisi selon « Personne » ou « Société »,
+       juste sous le N° TVA (le NIF), lui-même obligatoire pour les types que la DGI désigne. -->
+  <record id="view_partner_form_fyscalys" model="ir.ui.view">
+    <field name="name">res.partner.form.fyscalys</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='vat']" position="attributes">
+        <attribute name="required">fyscalys_enabled and fyscalys_nif_required and not parent_id</attribute>
+      </xpath>
+      <xpath expr="//field[@name='vat']" position="after">
+        <field name="fyscalys_enabled" invisible="1"/>
+        <field name="fyscalys_nif_required" invisible="1"/>
+        <field name="fyscalys_client_type" invisible="1"/>
+        <field name="fyscalys_person_type" string="Type de client DGI"
+               invisible="not fyscalys_enabled or is_company or (parent_id and type != 'invoice')"
+               required="fyscalys_enabled and not is_company and not parent_id"/>
+        <field name="fyscalys_company_type" string="Type de client DGI"
+               invisible="not fyscalys_enabled or not is_company or (parent_id and type != 'invoice')"
+               required="fyscalys_enabled and is_company and not parent_id"/>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Préparation des données : clients dont la DGI exige le NIF (PM, PC, PL) et qui n'en ont pas. -->
+  <record id="view_res_partner_filter_fyscalys" model="ir.ui.view">
+    <field name="name">res.partner.select.fyscalys</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_res_partner_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//filter[@name='inactive']" position="before">
+        <filter name="fyscalys_nif_missing" string="NIF manquant (DGI)"
+                domain="[('fyscalys_client_type', 'in', ('PM', 'PC', 'PL')), ('vat', '=', False), ('parent_id', '=', False)]"/>
+        <separator/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

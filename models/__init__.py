@@ -1,0 +1,1 @@
+from . import fyscalys_tax_group, res_company, account_chart_template, fyscalys_outlet, res_config_settings, account_tax, account_journal, product_template, product_product, res_partner, account_move, account_move_send, account_move_line, ir_actions_report

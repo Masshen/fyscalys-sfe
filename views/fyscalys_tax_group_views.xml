@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="fyscalys_tax_group_view_list" model="ir.ui.view">
+    <field name="name">fyscalys.tax.group.list</field>
+    <field name="model">fyscalys.tax.group</field>
+    <field name="arch" type="xml">
+      <list string="Groupes DGI" create="false" edit="false" delete="false">
+        <header>
+          <button name="action_reload" type="object" string="Recharger depuis Fyscalys" icon="fa-refresh" display="always"
+                  groups="fyscalys_sfe.group_fyscalys_manager"/>
+        </header>
+        <field name="code"/>
+        <field name="description"/>
+        <field name="percent"/>
+        <field name="group_type" optional="show"/>
+        <field name="is_specific_tax" optional="show"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="fyscalys_tax_group_view_search" model="ir.ui.view">
+    <field name="name">fyscalys.tax.group.search</field>
+    <field name="model">fyscalys.tax.group</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="description"/>
+        <filter name="archived" string="Retirés par Fyscalys" domain="[('active', '=', False)]"/>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_fyscalys_tax_group" model="ir.actions.act_window">
+    <field name="name">Groupes DGI</field>
+    <field name="res_model">fyscalys.tax.group</field>
+    <field name="view_mode">list</field>
+  </record>
+
+  <menuitem id="menu_fyscalys_tax_group" name="Groupes DGI" action="action_fyscalys_tax_group"
+            parent="account.account_invoicing_menu" sequence="91" groups="fyscalys_sfe.group_fyscalys_manager"/>
+</odoo>

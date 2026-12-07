@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_fyscalys" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.fyscalys</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='account']" position="inside">
+        <block title="Fyscalys SFE (DGI)" name="fyscalys_sfe">
+          <setting string="Connexion à Fyscalys" help="Clé partenaire délivrée par Fyscalys. Un abonnement Fyscalys SFE actif est nécessaire.">
+            <div class="content-group">
+              <div class="row mt-2"><label for="fyscalys_api_url" string="URL de l'API" class="col-lg-3 o_light_label"/>
+                <field name="fyscalys_api_url" placeholder="fournie par Fyscalys (production ou test)"/></div>
+              <div class="row"><label for="fyscalys_api_key" string="Clé partenaire" class="col-lg-3 o_light_label"/><field name="fyscalys_api_key" password="True"/></div>
+              <div class="row" invisible="not fyscalys_company_id">
+                <label for="fyscalys_company_name" string="Société" class="col-lg-3 o_light_label"/>
+                <div class="col"><field name="fyscalys_company_name" class="d-inline"/> · NIF <field name="fyscalys_company_nif" class="d-inline"/></div>
+              </div>
+              <field name="fyscalys_company_id" invisible="1"/>
+              <div class="mt-2">
+                <button name="action_fyscalys_company" type="object" icon="oi-arrow-right" class="btn-link"
+                        string="Choisir ou créer la société" invisible="not fyscalys_api_key"/>
+                <button name="action_fyscalys_test" type="object" icon="oi-arrow-right" class="btn-link"
+                        string="Tester la connexion" invisible="not fyscalys_company_id"/>
+                <button name="action_fyscalys_unlink" type="object" icon="fa-unlink" class="btn-link text-danger"
+                        string="Délier la société Fyscalys" invisible="not fyscalys_company_id" groups="base.group_system"
+                        confirm="Plus aucune facture ne sera normalisée auprès de la DGI tant que la société ne sera pas liée de nouveau. Les factures déjà normalisées ne changent pas. Continuer ?"/>
+              </div>
+            </div>
+          </setting>
+          <setting string="Caisses" help="Chaque caisse porte son jeton e-MCF ; une facture est normalisée avec le jeton de la caisse de son vendeur."
+                   invisible="not fyscalys_company_id">
+            <div class="content-group">
+              <div class="mt-2"><field name="fyscalys_outlet_count" class="d-inline"/> caisse(s)</div>
+              <button name="action_fyscalys_outlets" type="object" icon="oi-arrow-right" class="btn-link" string="Gérer les caisses"/>
+              <button name="%(fyscalys_sfe.action_fyscalys_tax_group)d" type="action" icon="oi-arrow-right" class="btn-link" string="Groupes DGI"/>
+            </div>
+          </setting>
+          <setting string="Choix de la caisse" invisible="not fyscalys_company_id"
+                   help="Désactivé (par défaut) : la caisse doit être choisie et valide dès la validation de la facture, comme les autres contrôles. Activé : la validation ne l'exige plus, elle reste « À normaliser » jusqu'à ce qu'un administrateur « Normalisation DGI » la choisisse (onglet DGI) et clique sur « Normaliser (DGI) ».">
+            <field name="fyscalys_defer_outlet_choice"/>
+            <div class="text-warning mt-1" invisible="not fyscalys_defer_outlet_choice">
+              La normalisation instantanée n'envoie plus automatiquement : elle attend que la caisse soit choisie.
+            </div>
+          </setting>
+          <setting string="Devises" help="Seules les devises proposées par Fyscalys sont proposées sur les factures et avoirs clients."
+                   invisible="not fyscalys_company_id">
+            <div class="content-group">
+              <div class="mt-2"><field name="fyscalys_currency_ids" widget="many2many_tags" readonly="1"/></div>
+              <button name="action_fyscalys_currencies" type="object" icon="oi-arrow-right" class="btn-link" string="Recharger les devises"/>
+            </div>
+          </setting>
+          <setting string="Factures non normalisées" invisible="not fyscalys_company_id"
+                   help="Exigence DGI : une facture ne doit pas être remise au client sans son code DEF/DGI.">
+            <field name="fyscalys_block_unnormalized"/>
+            <div class="text-danger mt-1" invisible="fyscalys_block_unnormalized">
+              Contrôle désactivé : des factures sans code DEF/DGI peuvent être imprimées et envoyées, contrairement aux règles de la DGI.
+            </div>
+          </setting>
+          <setting string="Normalisation instantanée" invisible="not fyscalys_company_id"
+                   help="Activée : la facture est envoyée à la DGI dès sa validation. Désactivée : la validation contrôle toujours les données (client, articles, caisse, taux), mais l'envoi attend un clic sur « Normaliser (DGI) ».">
+            <div class="content-group">
+              <div class="mt-2">
+                <field name="fyscalys_instant_normalization" widget="boolean_toggle" readonly="1" nolabel="1" class="d-inline"/>
+                <span invisible="not fyscalys_instant_normalization">Activée</span>
+                <span invisible="fyscalys_instant_normalization" class="text-warning">Désactivée (envoi manuel)</span>
+              </div>
+              <button name="action_fyscalys_disable_instant" type="object" class="btn-link mt-1"
+                      string="Désactiver (envoi manuel)" invisible="not fyscalys_instant_normalization"/>
+              <button name="action_fyscalys_enable_instant" type="object" class="btn-link mt-1"
+                      string="Réactiver l'envoi automatique" invisible="fyscalys_instant_normalization"/>
+              <div class="text-warning mt-1" invisible="fyscalys_instant_normalization">
+                Envoi manuel : chaque facture (ou avoir) validée reste « À normaliser » tant que le bouton « Normaliser (DGI) »
+                n'a pas été cliqué sur la facture.
+              </div>
+            </div>
+          </setting>
+          <setting string="Moyen de paiement DGI" help="Proposé sur les nouvelles factures, modifiable avant validation. Crédit : facture payée plus tard ; un avoir ne déclare pas de paiement."
+                   invisible="not fyscalys_company_id">
+            <div class="content-group">
+              <div class="mt-2"><field name="fyscalys_payment_method"/></div>
+            </div>
+          </setting>
+          <setting string="Modèles de facture" invisible="not fyscalys_company_id"
+                   help="Modèles créés dans l'éditeur de l'application Fyscalys. L'ouverture de l'éditeur depuis Odoo n'expose jamais la clé partenaire au navigateur (jeton court, à usage unique).">
+            <div class="content-group">
+              <div class="mt-2" invisible="not fyscalys_template_name">
+                Modèle retenu : <field name="fyscalys_template_name" class="d-inline"/>
+              </div>
+              <div class="mt-2 text-muted" invisible="fyscalys_template_name">
+                Aucun modèle retenu : les factures s'impriment avec le modèle Odoo (plus le bloc DGI).
+              </div>
+              <button name="action_fyscalys_templates" type="object" icon="oi-arrow-right" class="btn-link" string="Choisir le modèle"/>
+              <button name="action_fyscalys_template_editor" type="object" icon="fa-external-link" class="btn-link" string="Gérer les modèles (éditeur Fyscalys)"/>
+            </div>
+          </setting>
+          <setting string="Numéro imprimé" help="Numéro affiché comme numéro de la facture : celui sous lequel la DGI l'a enregistrée (recommandé), ou celui d'Odoo. L'autre est imprimé en référence."
+                   invisible="not fyscalys_company_id">
+            <div class="content-group">
+              <div class="mt-2"><field name="fyscalys_print_number" widget="radio"/></div>
+              <div class="text-muted mt-2">
+                Odoo envoie toujours son propre numéro à la DGI (champ « rn » de la demande). Pour que la DGI
+                l'enregistre réellement à la place du numéro Fyscalys, demandez à Fyscalys de régler votre société
+                sur « numéro du logiciel » — un réglage fait par Fyscalys, pas depuis Odoo. Une fois actif, ce
+                numéro apparaît sur la facture (onglet DGI, « N° envoyé à la DGI »).
+              </div>
+              <div class="mt-3">
+                <field name="fyscalys_invoice_prefix" placeholder="INV"/>
+                <button name="action_fyscalys_save_invoice_prefix" type="object" icon="oi-arrow-right" class="btn-link" string="Enregistrer le préfixe chez Fyscalys"/>
+              </div>
+              <div class="text-muted mt-2">
+                Préfixe de la séquence de factures d'Odoo (ex. « INV » dans INV/2026/00001), purement indicatif :
+                il n'a aucun effet sur vos factures ni sur la numérotation Fyscalys ou la DGI.
+              </div>
+              <div class="mt-3">
+                <field name="fyscalys_number_prefix" placeholder="INV" class="oe_inline"/>
+                <field name="fyscalys_number_separator" class="oe_inline"/>
+                <button name="action_fyscalys_save_number_format" type="object" icon="oi-arrow-right" class="btn-link" string="Enregistrer le format chez Fyscalys"/>
+              </div>
+              <div class="text-muted mt-2">
+                Préfixe et séparateur du numéro réellement envoyé à la DGI (celui ci-dessus, « rn »), ex.
+                « INV-2026-00027 » : à ne pas confondre avec le préfixe purement indicatif ci-dessus. Laissez vide
+                pour les valeurs par défaut de Fyscalys (INV et « - »).
+              </div>
+            </div>
+          </setting>
+          <setting string="Taux des factures en devise" help="Une seule source : les taux d'Odoo (Comptabilité › Configuration › Devises), chargés depuis la DGI ou saisis. Sur la facture, le taux d'Odoo du jour (verrouillé) ou un taux saisi par l'opérateur."
+                   invisible="not fyscalys_company_id">
+            <div class="content-group">
+              <div class="mt-2"><field name="fyscalys_rate_mode" widget="radio"/></div>
+              <div class="text-warning" invisible="fyscalys_rate_mode != 'operator'">
+                Taux manuel : la DGI demande un taux proche du taux moyen de la BCC (à 1 % près).
+              </div>
+              <div class="mt-2"><field name="fyscalys_load_dgi_rates"/> <label for="fyscalys_load_dgi_rates" class="o_light_label"/></div>
+              <button name="action_fyscalys_dgi_rates" type="object" icon="oi-arrow-right" class="btn-link" string="Charger les taux de la DGI maintenant"/>
+              <button name="%(base.action_currency_form)d" type="action" icon="oi-arrow-right" class="btn-link" string="Taux d'Odoo (devises)"/>
+            </div>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

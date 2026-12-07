@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Éléments de sécurité et mentions DGI d'une facture normalisée (variable « o »). Appelé par le modèle
+       standard ci-dessous, ajouté d'office par le module à tout autre modèle de facture (ir_actions_report.py),
+       et utilisable par un intégrateur : <t t-call="fyscalys_sfe.dgi_block"/>. -->
+  <template id="dgi_block">
+  <div t-if="o.fyscalys_code" class="mt-3 avoid-page-break-inside fyscalys-dgi-block" name="fyscalys_dgi"
+       style="font-size: 11px; border-top: 1px solid #ccc; padding-top: 6px;">
+      <div>
+        <strong t-if="o.fyscalys_dgi_type" t-field="o.fyscalys_dgi_type" class="text-uppercase"/>
+        <strong t-else="">Facture normalisée DGI</strong>
+        <strong t-if="o.fyscalys_print_count" class="text-danger"> · DUPLICATA</strong>
+        <t t-if="o.move_type == 'out_refund' and o.fyscalys_reference_type">
+          · Avoir : <span t-field="o.fyscalys_reference_type"/>
+          <t t-if="o.fyscalys_reference_type != 'RRR' and o.reversed_entry_id">
+            · Facture de base : <span t-out="o.reversed_entry_id.fyscalys_invoice_number or o.reversed_entry_id.name"/>
+            (<span t-field="o.reversed_entry_id.fyscalys_code"/>)
+          </t>
+        </t>
+      </div>
+      <!-- A4 : trois colonnes, QR agrandi d'un côté, caisse et opérateur au milieu, codes et paiement à droite.
+           Table HTML plutôt que des classes Bootstrap : certaines largeurs (col-4…) ne sont pas forcément
+           dans la feuille de style compilée pour l'impression, une table reste sûre dans tous les cas. -->
+      <table style="width:100%; margin-top:8px; border-collapse:collapse;">
+        <tr>
+          <td style="width:34%; vertical-align:top; padding-right:8px;">
+            <img t-att-src="o.fyscalys_qr_url" style="width:170px;height:170px;" alt="QR DGI"/>
+          </td>
+          <td class="small" style="width:33%; vertical-align:top; padding-right:8px;">
+            <t t-if="o.fyscalys_outlet_id">Caisse : <span t-out="o.fyscalys_outlet_id.official_name or o.fyscalys_outlet_id.name"/><br/></t>
+            <t t-if="o.invoice_user_id">Opérateur : <span t-out="o.invoice_user_id.name"/><br/></t>
+            Vendeur : NIF <span t-out="o.company_id.fyscalys_company_nif or o.company_id.vat"/>
+            <t t-if="o.company_id.company_registry"> · RCCM <span t-out="o.company_id.company_registry"/></t><br/>
+            <t t-if="o.company_id.fyscalys_tax_regime">Régime : <span t-out="o.company_id.fyscalys_tax_regime"/><br/></t>
+            Client : <span t-field="o.commercial_partner_id.fyscalys_client_type"/>
+            <t t-if="o.commercial_partner_id.vat"> · NIF <span t-out="o.commercial_partner_id.vat"/></t>
+          </td>
+          <td class="small" style="width:33%; vertical-align:top;">
+            <t t-if="o.fyscalys_invoice_number">N° de facture DGI : <span t-field="o.fyscalys_invoice_number"/><br/></t>
+            Code DEF/DGI : <span t-field="o.fyscalys_code"/><br/>
+            <t t-if="o.fyscalys_counters">Compteurs : <span t-field="o.fyscalys_counters"/><br/></t>
+            <t t-if="o.fyscalys_nim">DEF NID : <span t-field="o.fyscalys_nim"/></t>
+            <t t-if="o.fyscalys_datetime"> · <span t-field="o.fyscalys_datetime"/></t><br/>
+            <t t-if="o.move_type == 'out_invoice' and o.fyscalys_payment_method">Paiement : <span t-field="o.fyscalys_payment_method"/><br/></t>
+            <t t-if="o.fyscalys_dgi_cur_total and o.currency_id == o.company_currency_id">
+              Équivalent : <span t-out="'%.2f' % o.fyscalys_dgi_cur_total"/> USD
+              <t t-set="fys_req" t-value="o._fyscalys_sent_value('curRate')"/>
+              <t t-if="fys_req">(1 USD = <span t-out="fys_req"/> FC)</t>
+            </t>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </template>
+
+  <!-- Page DGI ajoutée au PDF quand le modèle d'une facture n'a pas de bloc « article » où insérer les éléments DGI. -->
+  <template id="report_dgi_annex">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h4>Éléments de sécurité DGI</h4>
+            <p>Facture <span t-out="o.fyscalys_invoice_number or o.name"/> (réf. Odoo <span t-out="o.name"/>)</p>
+            <t t-call="fyscalys_sfe.dgi_block"/>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+  <record id="action_report_dgi_annex" model="ir.actions.report">
+    <field name="name">Éléments de sécurité DGI</field>
+    <field name="model">account.move</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fyscalys_sfe.report_dgi_annex</field>
+    <field name="report_file">fyscalys_sfe.report_dgi_annex</field>
+    <field name="fyscalys_dgi_stamp">none</field>
+  </record>
+
+  <template id="report_invoice_document_fyscalys" inherit_id="account.report_invoice_document">
+    <!-- Numéro du document : numéro de normalisation ou numéro Odoo (réglage « Numéro imprimé »). -->
+    <xpath expr="//span[@t-field='o.name']" position="replace">
+      <span t-if="o.name and o.name != '/'" t-out="o.fyscalys_print_name">INV/2023/0001</span>
+      <strong t-if="o.fyscalys_print_count and o.fyscalys_state == 'done'" class="d-block text-danger">DUPLICATA</strong>
+      <small t-if="o.fyscalys_print_ref" class="text-muted fs-6 d-block" t-out="o.fyscalys_print_ref"/>
+    </xpath>
+    <xpath expr="//div[@id='payment_term']" position="before">
+      <t t-call="fyscalys_sfe.dgi_block"/>
+    </xpath>
+  </template>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="fyscalys_outlet_view_list" model="ir.ui.view">
+    <field name="name">fyscalys.outlet.list</field>
+    <field name="model">fyscalys.outlet</field>
+    <field name="arch" type="xml">
+      <list string="Caisses Fyscalys">
+        <header>
+          <button name="action_reload" type="object" string="Recharger les caisses" icon="fa-refresh" display="always"
+                  groups="fyscalys_sfe.group_fyscalys_manager"/>
+        </header>
+        <field name="name"/>
+        <field name="official_name" optional="show"/>
+        <field name="device_mode"/>
+        <field name="user_id" widget="many2one_avatar_user"/>
+        <field name="nim" optional="show"/>
+        <field name="token_expiry" optional="hide"/>
+        <field name="token_state" widget="badge"
+               decoration-success="token_state == 'valid'" decoration-warning="token_state == 'expiring'"
+               decoration-danger="token_state in ('expired', 'invalid')"/>
+        <field name="company_id" groups="base.group_multi_company" optional="show"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="fyscalys_outlet_view_form" model="ir.ui.view">
+    <field name="name">fyscalys.outlet.form</field>
+    <field name="model">fyscalys.outlet</field>
+    <field name="arch" type="xml">
+      <form string="Caisse Fyscalys">
+        <header>
+          <button name="action_verify_token" type="object" string="Vérifier le jeton" class="btn-secondary"
+                  invisible="token_state in ('none', 'invalid') or device_mode != 'E_MCF'"/>
+          <field name="token_state" widget="statusbar" invisible="device_mode != 'E_MCF'"/>
+        </header>
+        <sheet>
+          <widget name="web_ribbon" title="Archivée" bg_color="text-bg-danger" invisible="active"/>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1><field name="name" placeholder="ex. Caisse Gombe"/></h1>
+            <field name="official_name" invisible="not official_name" class="text-muted"/>
+          </div>
+          <div class="alert alert-info" role="alert" invisible="device_mode == 'E_MCF'">
+            Caisse en mode <field name="device_mode" readonly="1" class="d-inline"/> : sa normalisation depuis Odoo n'est pas encore disponible.
+          </div>
+          <group>
+            <group>
+              <field name="user_id"/>
+              <field name="device_mode"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="active" invisible="1"/>
+            </group>
+            <group invisible="device_mode != 'E_MCF'">
+              <field name="mcf_token" password="True" groups="fyscalys_sfe.group_fyscalys_manager"/>
+              <field name="nim"/>
+              <field name="token_expiry"/>
+            </group>
+          </group>
+          <group>
+            <field name="address"/>
+            <field name="fyscalys_id" groups="base.group_no_one"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="fyscalys_outlet_view_search" model="ir.ui.view">
+    <field name="name">fyscalys.outlet.search</field>
+    <field name="model">fyscalys.outlet</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="user_id"/>
+        <field name="nim"/>
+        <filter name="expiring" string="Jeton à renouveler" domain="[('token_expiry', '&lt;', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+        <separator/>
+        <filter name="archived" string="Archivées" domain="[('active', '=', False)]"/>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_fyscalys_outlet" model="ir.actions.act_window">
+    <field name="name">Caisses Fyscalys</field>
+    <field name="res_model">fyscalys.outlet</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Aucune caisse Fyscalys</p>
+      <p>Créez une caisse et renseignez son jeton e-MCF, ou rechargez les caisses déjà déclarées chez Fyscalys.
+        Chaque facture est normalisée avec le jeton de sa caisse.</p>
+    </field>
+  </record>
+
+  <menuitem id="menu_fyscalys_outlet" name="Caisses Fyscalys" action="action_fyscalys_outlet"
+            parent="account.account_invoicing_menu" sequence="90" groups="fyscalys_sfe.group_fyscalys_manager"/>
+</odoo>

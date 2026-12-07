@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="fyscalys_instant_warning_wizard_view_form" model="ir.ui.view">
+    <field name="name">fyscalys.instant.warning.wizard.form</field>
+    <field name="model">fyscalys.instant.warning.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Désactiver la normalisation instantanée ?">
+        <field name="company_id" invisible="1"/>
+        <div class="alert alert-warning" role="alert">
+          <p>
+            <strong>Une facture validée ne sera plus envoyée automatiquement à la DGI.</strong>
+            Elle restera « À normaliser », sans code DEF/DGI ni QR, tant que personne n'aura cliqué sur
+            le bouton « Normaliser (DGI) » sur cette facture (ou cet avoir).
+          </p>
+          <p class="mb-0">
+            Sans ce clic, la facture n'a pas de valeur fiscale (exigence DGI, SFE 1.5) : assurez-vous
+            qu'une personne de l'équipe pense bien à normaliser chaque facture avant de la remettre au client.
+          </p>
+        </div>
+        <field name="dont_show_again"/>
+        <label for="dont_show_again" string="Ne plus afficher cet avertissement la prochaine fois"/>
+        <footer>
+          <button name="action_confirm" type="object" string="Désactiver quand même" class="btn-primary"/>
+          <button special="cancel" string="Annuler, garder l'envoi automatique" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

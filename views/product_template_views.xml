@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="product_template_form_view_fyscalys" model="ir.ui.view">
+    <field name="name">product.template.form.fyscalys</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="account.product_template_form_view"/>
+    <field name="arch" type="xml">
+      <!-- Activation, comme Ventes et Achats. -->
+      <xpath expr="//div[@name='options']" position="inside">
+        <span name="fyscalys_option" class="d-inline-flex">
+          <field name="fyscalys_ok"/>
+          <label for="fyscalys_ok"/>
+        </span>
+      </xpath>
+      <xpath expr="//page[@name='general_information']" position="after">
+        <page string="Normalisation DGI" name="fyscalys" invisible="not fyscalys_ok or type == 'combo'">
+          <field name="fyscalys_fix" invisible="1"/>
+          <div class="alert alert-warning d-flex align-items-start gap-3" role="alert" invisible="not fyscalys_warning">
+            <div class="flex-grow-1"><field name="fyscalys_warning" readonly="1" nolabel="1"/></div>
+            <button name="action_fyscalys_apply_group_tax" type="object" string="Appliquer la taxe du groupe"
+                    class="btn-secondary btn-sm" invisible="fyscalys_fix != 'apply_tax'"/>
+            <button name="action_fyscalys_classify_tax" type="object" string="Classer la taxe dans ce groupe"
+                    class="btn-secondary btn-sm" invisible="fyscalys_fix != 'classify_tax'"
+                    confirm="La taxe de vente sera classée dans ce groupe DGI pour tous les articles qui la portent. Continuer ?"/>
+          </div>
+          <group>
+            <group string="Données DGI">
+              <field name="fyscalys_dgi_type" widget="radio" options="{'horizontal': true}" readonly="1"
+                     help="Suit le type de produit (onglet Informations générales)."/>
+              <field name="fyscalys_dgi_group_id" options="{'no_create': True, 'no_open': True}"
+                     placeholder="Estimé d'après la taxe de vente"/>
+              <field name="fyscalys_specific_tax_ids" widget="many2many_tags" invisible="fyscalys_dgi_type == 'TAX'"
+                     options="{'no_create': True}"/>
+              <field name="fyscalys_off_screen" invisible="not fyscalys_dgi_group_id or fyscalys_dgi_group_id.code != 'A'"/>
+            </group>
+            <group string="Repères Odoo">
+              <field name="type" string="Type Odoo" readonly="1"/>
+              <field name="list_price" string="Prix de vente" readonly="1" widget="monetary"/>
+              <field name="fyscalys_normalization_currency_id" readonly="1" options="{'no_open': True}"/>
+              <field name="fyscalys_price_equivalence" invisible="not fyscalys_price_equivalence"/>
+              <field name="taxes_id" string="Taxes de vente" widget="many2many_tax_tags" readonly="1"/>
+              <field name="default_code" string="Code article (référence interne)"/>
+              <field name="barcode" string="Code-barres"/>
+            </group>
+          </group>
+          <group string="Nom et code réservés pour la normalisation (facultatif)">
+            <field name="fyscalys_dgi_name" placeholder="Nom envoyé à la DGI, par défaut le libellé de la ligne"/>
+            <field name="fyscalys_dgi_code" placeholder="Code envoyé à la DGI, par défaut la référence interne"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Type de produit : avec la normalisation DGI, Biens / Service / Taxe / Combo. -->
+  <record id="product_template_form_view_fyscalys_type" model="ir.ui.view">
+    <field name="name">product.template.form.fyscalys.type</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='general_information']//field[@name='type']" position="attributes">
+        <attribute name="invisible">fyscalys_ok</attribute>
+      </xpath>
+      <xpath expr="//page[@name='general_information']//field[@name='type']" position="after">
+        <field name="fyscalys_ok" invisible="1"/>
+        <field name="fyscalys_product_type" widget="radio" options="{'horizontal': True}" invisible="not fyscalys_ok"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="product_template_list_view_fyscalys" model="ir.ui.view">
+    <field name="name">product.template.list.fyscalys</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_tree_view"/>
+    <field name="arch" type="xml">
+      <field name="list_price" position="after">
+        <field name="fyscalys_dgi_type" optional="hide"/>
+        <field name="fyscalys_dgi_group_id" optional="show"/>
+      </field>
+    </field>
+  </record>
+
+  <!-- Facturation › Produits utilise une autre vue liste que celle de Ventes (ci-dessus) : même ajout.
+       En 18, c'est une seule vue account.product_template_view_tree (en 19, elle est scindée en
+       product_template_list_view_sellable_inherit / …purchasable_inherit : voir develop). -->
+  <record id="product_template_list_view_fyscalys_account" model="ir.ui.view">
+    <field name="name">product.template.list.fyscalys.account</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="account.product_template_view_tree"/>
+    <field name="arch" type="xml">
+      <field name="list_price" position="after">
+        <field name="fyscalys_dgi_type" optional="hide"/>
+        <field name="fyscalys_dgi_group_id" optional="show"/>
+      </field>
+    </field>
+  </record>
+
+  <record id="product_template_search_view_fyscalys" model="ir.ui.view">
+    <field name="name">product.template.search.fyscalys</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_search_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//filter[@name='filter_to_sell']" position="after">
+        <filter string="Normalisation DGI" name="filter_fyscalys" domain="[('fyscalys_ok', '=', True)]"/>
+        <filter string="Sans groupe DGI" name="filter_fyscalys_no_group" domain="[('fyscalys_ok', '=', True), ('fyscalys_dgi_group_id', '=', False)]"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
