@@ -53,6 +53,9 @@ class TestInvoicePrintedContent(FyscalysTestCommon):
     def test_report_html_contains_dgi_values(self):
         """Le rapport imprimé (bloc DGI) contient le code DEF/DGI, le n° de facture Fyscalys, les
         compteurs et le QR — pas seulement enregistrés sur la facture, réellement dans le PDF/HTML."""
+        # Nom officiel DGI et adresse de la caisse : en base dès la vérification du jeton (voir
+        # fyscalys_outlet.py), pas renseignés par le socle commun (pas de vérification réseau en test).
+        self.outlet.write({"official_name": "CROWN TOWER", "address": "126 Boulevard du 30 juin\nKINSHASA"})
         move = self._create_invoice([(1, 1000)])
         with patch.object(fc, "normalize", fake_normalize()):
             move.action_post()
@@ -62,6 +65,12 @@ class TestInvoicePrintedContent(FyscalysTestCommon):
         self.assertIn(move.fyscalys_invoice_number, html)
         self.assertIn(move.fyscalys_counters, html)
         self.assertIn("data:image/png;base64,", html)
+        # Repérés manquants le 07/12/2026 en comparant au portail de vérification de la DGI : l'ISF
+        # (constante, jamais imprimée avant), le nom officiel DGI et l'adresse/contact de la caisse
+        # (déjà en base — fyscalys.outlet.official_name/address — mais jamais affichés sur la facture).
+        self.assertIn("SCG-FYS-01", html)
+        self.assertIn("CROWN TOWER", html)
+        self.assertIn("126 Boulevard du 30 juin", html)
 
     def test_report_duplicate_marks_duplicata(self):
         """Une deuxième impression (fyscalys_print_count > 0, incrémenté par `_render_qweb_pdf` à

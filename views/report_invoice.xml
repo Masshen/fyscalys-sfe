@@ -27,7 +27,9 @@
             <img t-att-src="o.fyscalys_qr_url" style="width:170px;height:170px;" alt="QR DGI"/>
           </td>
           <td class="small" style="width:33%; vertical-align:top; padding-right:8px;">
-            <t t-if="o.fyscalys_outlet_id">Caisse : <span t-out="o.fyscalys_outlet_id.official_name or o.fyscalys_outlet_id.name"/><br/></t>
+            <t t-if="o.fyscalys_outlet_id">Caisse : <span t-out="o.fyscalys_outlet_id.official_name or o.fyscalys_outlet_id.name"/><br/>
+              <t t-if="o.fyscalys_outlet_id.address"><span t-out="o.fyscalys_outlet_id.address" style="white-space:pre-line"/><br/></t>
+            </t>
             <t t-if="o.invoice_user_id">Opérateur : <span t-out="o.invoice_user_id.name"/><br/></t>
             Vendeur : NIF <span t-out="o.company_id.fyscalys_company_nif or o.company_id.vat"/>
             <t t-if="o.company_id.company_registry"> · RCCM <span t-out="o.company_id.company_registry"/></t><br/>
@@ -36,6 +38,7 @@
             <t t-if="o.commercial_partner_id.vat"> · NIF <span t-out="o.commercial_partner_id.vat"/></t>
           </td>
           <td class="small" style="width:33%; vertical-align:top;">
+            ISF : <span t-out="o._fyscalys_isf_code()"/><br/>
             <t t-if="o.fyscalys_invoice_number">N° de facture DGI : <span t-field="o.fyscalys_invoice_number"/><br/></t>
             Code DEF/DGI : <span t-field="o.fyscalys_code"/><br/>
             <t t-if="o.fyscalys_counters">Compteurs : <span t-field="o.fyscalys_counters"/><br/></t>
