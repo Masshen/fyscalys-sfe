@@ -84,6 +84,30 @@ class TestDgiAccessGroup(FyscalysTestCommon):
         with self.assertRaises(UserError):
             move.action_post()
 
+    def test_outlet_field_editable_but_restricted_for_non_manager(self):
+        """Corrigé le 07/12/2026 (régression du jour même, repérée en testant) : un utilisateur DGI
+        simple doit rester capable de choisir SA PROPRE caisse (sinon une facture dont la caisse n'a
+        pas pu être résolue automatiquement le bloquerait sans recours, lui qui peut pourtant cliquer
+        « Normaliser (DGI) » comme tout utilisateur du groupe) — mais pas celle d'un autre : seul le
+        domaine proposé change, pas la possibilité d'éditer le champ."""
+        basic = new_test_user(self.env, login="fyscalys_outlet_field_basic",
+                              groups="account.group_account_invoice,fyscalys_sfe.group_fyscalys_user")
+        self.env["fyscalys.outlet"].with_context(fyscalys_no_push=True).create({
+            "name": "Caisse du facturier basique (champ)", "company_id": self.env.company.id,
+            "user_id": basic.id, "mcf_token": fake_mcf_token(),
+        })
+        move = self._create_invoice([(1, 1000)])
+
+        import re
+        field_node = lambda arch: next(iter(re.findall(r'<field name="fyscalys_outlet_id"[^/]*/>', arch)), "")
+        node_basic = field_node(move.with_user(basic).get_view()["arch"])
+        node_manager = field_node(move.get_view()["arch"])  # self.env.user : admin comptable du socle commun.
+        self.assertIn("domain=\"[('user_id', '=', uid)]\"", node_basic,
+                     "Le champ doit rester modifiable pour un utilisateur DGI simple, restreint à sa propre caisse.")
+        self.assertNotIn('readonly="1"', node_basic, "Le champ ne doit plus être totalement verrouillé.")
+        self.assertNotIn("domain=\"[('user_id', '=', uid)]\"", node_manager,
+                        "Un administrateur garde le choix de n'importe quelle caisse de la société.")
+
 
 @tagged("post_install", "-at_install")
 class TestDgiDeferOutletChoice(FyscalysTestCommon):
