@@ -6,8 +6,11 @@
        ce groupe facture et normalise normalement, le groupe ne contrôle que l'affichage, pas le traitement ;
        il ne voit simplement ni le bouton ni l'onglet ni les bandeaux DGI). Administrateur : caisses et jetons,
        taux, groupes, journaux soumis à la DGI, facturer sur la caisse d'un autre, renvoyer une facture à
-       vérifier — reste impliqué par Comptabilité › Administrateur, comme avant. La clé partenaire reste
-       réservée aux administrateurs d'Odoo (Paramètres).
+       vérifier. La clé partenaire reste réservée aux administrateurs d'Odoo (Paramètres).
+       Décision du 09/12/2026 (demande du client) : la comptabilité et la normalisation DGI sont des sujets
+       complètement séparés — être administrateur comptable n'implique PLUS automatiquement administrateur
+       DGI (ni, par transitivité, utilisateur DGI). L'accès à la DGI se décide uniquement par l'assignation
+       explicite du groupe, jamais par un autre rôle Odoo.
        Odoo 18 n'a pas le modèle res.groups.privilege (apparu en 19) : la catégorie se fait avec ir.module.category,
        comme les autres modules de cette version, et l'appartenance avec le champ « users » (pas « user_ids »). -->
   <record id="module_category_fyscalys" model="ir.module.category">
@@ -30,16 +33,17 @@
     <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
   </record>
 
-  <!-- Tout administrateur comptable est administrateur DGI (donc aussi utilisateur, par implied_ids
-       ci-dessus). Un facturier simple (account.group_account_invoice) n'est PLUS automatiquement
-       utilisateur DGI depuis le 07/12/2026 : à assigner explicitement (Réglages › Utilisateurs).
-       Retrait explicite (3, ...), pas juste l'absence d'un (4, ...) : une installation déjà à jour avant
-       cette version a cette implication enregistrée en base (ajoutée par un (4, ...) d'une version
-       précédente) — la retirer de ce fichier ne l'aurait pas défaite, seulement empêché de la rejouer. -->
+  <!-- Ni un facturier simple (account.group_account_invoice, depuis le 07/12/2026) ni un administrateur
+       comptable (account.group_account_manager, depuis le 09/12/2026) n'impliquent plus automatiquement
+       un groupe DGI : à assigner explicitement (Réglages › Utilisateurs), pour les deux niveaux.
+       Retrait explicite (3, ...) dans les deux cas, pas juste l'absence d'un (4, ...) : une installation
+       déjà à jour avant cette version a cette implication enregistrée en base (ajoutée par un (4, ...)
+       d'une version précédente) — la retirer de ce fichier ne l'aurait pas défaite, seulement empêché
+       de la rejouer. -->
   <record id="account.group_account_invoice" model="res.groups">
     <field name="implied_ids" eval="[(3, ref('group_fyscalys_user'))]"/>
   </record>
   <record id="account.group_account_manager" model="res.groups">
-    <field name="implied_ids" eval="[(4, ref('group_fyscalys_manager'))]"/>
+    <field name="implied_ids" eval="[(3, ref('group_fyscalys_manager'))]"/>
   </record>
 </odoo>
