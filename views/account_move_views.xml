@@ -100,8 +100,14 @@
         </div>
       </xpath>
       <xpath expr="//notebook" position="inside">
+        <!-- fyscalys_enabled dépend du réglage ACTUEL du journal (journal_id.fyscalys_ok) : sans la
+             condition sur fyscalys_state, décocher « Normalisation DGI » sur le journal après coup
+             ferait disparaître l'onglet (code DEF/DGI, QR, DEF NID…) d'une facture déjà normalisée —
+             les données restent en base, seul l'affichage était perdu (bug trouvé le 07/12/2026). Une
+             facture qui est entrée au moins une fois dans le circuit (fyscalys_state renseigné) garde
+             son onglet, même si le journal est exclu ensuite. -->
         <page string="DGI" name="fyscalys" groups="fyscalys_sfe.group_fyscalys_user"
-              invisible="move_type not in ('out_invoice', 'out_refund') or not fyscalys_enabled">
+              invisible="move_type not in ('out_invoice', 'out_refund') or (not fyscalys_enabled and not fyscalys_state)">
           <group>
             <group>
               <field name="fyscalys_state" widget="badge"

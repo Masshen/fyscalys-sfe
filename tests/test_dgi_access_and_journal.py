@@ -6,6 +6,7 @@ from unittest.mock import patch
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
+from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.fyscalys_sfe.models import fyscalys_client as fc
 
@@ -23,10 +24,13 @@ class TestDgiAccessGroup(FyscalysTestCommon):
         self.assertFalse(basic.has_group("fyscalys_sfe.group_fyscalys_user"),
                          "Un simple facturier ne doit plus avoir le groupe DGI automatiquement (régression du 07/12/2026).")
 
-    def test_account_manager_still_implies_dgi_manager(self):
+    def test_account_manager_no_longer_implies_dgi_manager(self):
+        """Décision du 09/12/2026 (demande du client) : la comptabilité et la normalisation DGI sont
+        des sujets complètement séparés, aux deux niveaux — administrateur comptable n'implique plus
+        administrateur DGI (régression par rapport à la décision initiale du 07/12/2026)."""
         manager = new_test_user(self.env, login="fyscalys_accountant_manager", groups="account.group_account_manager")
-        self.assertTrue(manager.has_group("fyscalys_sfe.group_fyscalys_manager"))
-        self.assertTrue(manager.has_group("fyscalys_sfe.group_fyscalys_user"))
+        self.assertFalse(manager.has_group("fyscalys_sfe.group_fyscalys_manager"))
+        self.assertFalse(manager.has_group("fyscalys_sfe.group_fyscalys_user"))
 
     def test_non_privileged_user_can_post_and_normalize(self):
         """Un facturier sans le groupe DGI valide et normalise normalement, sur sa propre caisse (pas
@@ -139,6 +143,39 @@ class TestDgiDeferOutletChoice(FyscalysTestCommon):
 
 
 @tagged("post_install", "-at_install")
+class TestDgiManualNormalizationSkipsValidationChecks(FyscalysTestCommon):
+    """Décision du 09/12/2026 (demande du client) : une société en normalisation manuelle ne vérifie
+    plus rien à la validation, quel que soit le groupe de l'utilisateur — tout est contrôlé seulement
+    au moment de cliquer « Normaliser (DGI) »."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.company.fyscalys_instant_normalization = False
+
+    def test_validation_checks_nothing_even_for_privileged_user(self):
+        """Même un administrateur DGI (self.env.user, voir common.py) n'est plus bloqué à la
+        validation : ni caisse, ni NIF du client, rien — la facture reste « À normaliser »."""
+        partner_no_nif = self.env["res.partner"].create(
+            {"name": "Client sans NIF (normalisation manuelle)", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self._create_invoice([(1, 1000)], partner=partner_no_nif)
+        move.fyscalys_outlet_id = False  # aucune caisse non plus.
+        move.action_post()  # ne lève pas, bien que l'utilisateur soit privilégié.
+        self.assertEqual(move.state, "posted")
+        self.assertEqual(move.fyscalys_state, "to_send")
+
+    def test_manual_normalize_still_checks_everything(self):
+        """Mais cliquer « Normaliser (DGI) » doit, lui, tout vérifier et bloquer si besoin."""
+        partner_no_nif = self.env["res.partner"].create(
+            {"name": "Client sans NIF (normalisation manuelle 2)", "is_company": True, "fyscalys_client_type": "PM"})
+        move = self._create_invoice([(1, 1000)], partner=partner_no_nif)
+        move.action_post()
+        self.assertEqual(move.fyscalys_state, "to_send")
+        with self.assertRaises(UserError):
+            move.action_fyscalys_send()
+
+
+@tagged("post_install", "-at_install")
 class TestDgiJournalEligibility(FyscalysTestCommon):
     """Un journal non soumis à la DGI (fyscalys_ok=False) exclut ses factures de tout le pipeline
     Fyscalys, pas seulement de l'affichage : précontrôles, normalisation, blocage d'impression."""
@@ -170,6 +207,26 @@ class TestDgiJournalEligibility(FyscalysTestCommon):
         move.action_post()
         # Ne doit pas lever, contrairement à une facture d'un journal soumis, restée « À normaliser ».
         self.env["ir.actions.report"]._pre_render_qweb_pdf("account.account_invoices", res_ids=move.ids)
+
+    def test_dgi_tab_stays_visible_after_journal_excluded_post_normalization(self):
+        """Bug trouvé le 07/12/2026 en testant : décocher « Normalisation DGI » sur le journal d'une
+        facture déjà normalisée faisait disparaître tout l'onglet DGI (code DEF/DGI, QR, DEF NID…) —
+        les données restaient en base, seul l'affichage dépendait à tort du réglage ACTUEL du journal
+        (fyscalys_enabled) plutôt que de l'état réel de la facture (fyscalys_state)."""
+        move = self._create_invoice([(1, 1000)])
+        with patch.object(fc, "normalize", fake_normalize()):
+            move.action_post()
+        self.assertEqual(move.fyscalys_state, "done")
+
+        move.journal_id.fyscalys_ok = False
+        move.invalidate_recordset()
+        self.assertFalse(move.fyscalys_enabled, "Le journal est maintenant exclu : fyscalys_enabled doit passer à faux.")
+        self.assertEqual(move.fyscalys_state, "done", "L'état DGI reste enregistré malgré l'exclusion du journal après coup.")
+
+        invisible_expr = "move_type not in ('out_invoice', 'out_refund') or (not fyscalys_enabled and not fyscalys_state)"
+        values = {"move_type": move.move_type, "fyscalys_enabled": move.fyscalys_enabled, "fyscalys_state": move.fyscalys_state}
+        self.assertFalse(safe_eval(invisible_expr, values),
+                         "L'onglet DGI doit rester visible pour une facture déjà normalisée, même si le journal est exclu ensuite.")
 
 
 @tagged("post_install", "-at_install")
@@ -210,12 +267,16 @@ class TestDgiCreditNoteOnUnnormalizedOrigin(FyscalysTestCommon):
     def test_explicit_type_still_blocks_if_origin_not_normalized(self):
         """Un type choisi malgré tout (ex. depuis le formulaire) reste traité normalement : le contrôle
         d'origine normalisée s'applique toujours (comme avant, voir
-        test_normalization.test_credit_note_against_unnormalized_origin_blocked)."""
+        test_normalization.test_credit_note_against_unnormalized_origin_blocked). Depuis le 09/12/2026,
+        la société étant en normalisation manuelle (voir setUpClass), le blocage n'apparaît qu'au clic
+        sur « Normaliser (DGI) », plus à la validation elle-même (décision du client)."""
         origin = self._create_invoice([(1, 1000)])
         origin.action_post()
         reversal = self.env["account.move.reversal"].with_context(
             active_model="account.move", active_ids=origin.ids
         ).create({"journal_id": origin.journal_id.id, "fyscalys_reference_type": "COR"})
         avoir = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
+        avoir.action_post()  # ne bloque plus à la validation (normalisation manuelle).
+        self.assertEqual(avoir.fyscalys_state, "to_send")
         with self.assertRaises(UserError):
-            avoir.action_post()
+            avoir.action_fyscalys_send()

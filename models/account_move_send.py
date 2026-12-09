@@ -91,11 +91,18 @@ class AccountMove(models.Model):
         # reste candidate à la normalisation, qui échouera proprement en arrière-plan (état « En erreur »,
         # invisible pour lui) jusqu'à ce qu'un utilisateur du groupe la corrige et la renvoie (bouton
         # « Normaliser (DGI) », qui relance ce même contrôle et affiche alors l'erreur précise).
-        if self.env.user.has_group("fyscalys_sfe.group_fyscalys_user"):
+        #
+        # Décision du 09/12/2026 (demande du client) : une société en normalisation MANUELLE
+        # (fyscalys_instant_normalization désactivé) ne vérifie plus RIEN à la validation, quel que soit
+        # le groupe de l'utilisateur — la facturation native d'Odoo reste entièrement libre de la DGI tant
+        # que personne n'a cliqué « Normaliser (DGI) ». Tout (groupe de taxation, caisse, client, taux…)
+        # n'est alors contrôlé qu'à ce moment-là (le bouton appelle déjà _fyscalys_precheck() avant d'envoyer).
+        instant = candidates.filtered(lambda m: m.company_id.fyscalys_instant_normalization)
+        if instant and self.env.user.has_group("fyscalys_sfe.group_fyscalys_user"):
             # La caisse aussi, sauf pour une société en « choix de la caisse après validation »
             # (check_outlet=False) : elle sera choisie ensuite par un administrateur, avant l'envoi.
-            deferred = candidates.filtered(lambda m: m.company_id.fyscalys_defer_outlet_choice)
-            (candidates - deferred)._fyscalys_precheck()
+            deferred = instant.filtered(lambda m: m.company_id.fyscalys_defer_outlet_choice)
+            (instant - deferred)._fyscalys_precheck()
             deferred._fyscalys_precheck(check_outlet=False)
         posted = super()._post(soft=soft)
         to_send = (posted & candidates)._fyscalys_to_normalize()

@@ -85,7 +85,10 @@ class TestNormalization(FyscalysTestCommon):
 
     def test_credit_note_against_unnormalized_origin_blocked(self):
         """Un avoir COR/RAN/RAM exige une facture d'origine déjà normalisée (exigence DGI 1.26/2.1.g) :
-        normalisation manuelle désactivée, la facture d'origine reste « À normaliser », jamais envoyée."""
+        normalisation manuelle désactivée, la facture d'origine reste « À normaliser », jamais envoyée.
+        Depuis le 09/12/2026, une société en normalisation manuelle ne vérifie plus rien à la
+        validation (décision du client) : le blocage n'apparaît donc plus qu'au clic sur
+        « Normaliser (DGI) », pas à la validation de l'avoir lui-même."""
         self.env.company.fyscalys_instant_normalization = False
         origin = self._create_invoice([(1, 1000)])
         origin.action_post()
@@ -95,8 +98,10 @@ class TestNormalization(FyscalysTestCommon):
             active_model="account.move", active_ids=origin.ids
         ).create({"journal_id": origin.journal_id.id, "fyscalys_reference_type": "COR"})
         avoir = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
+        avoir.action_post()  # ne bloque plus à la validation (normalisation manuelle).
+        self.assertEqual(avoir.fyscalys_state, "to_send")
         with self.assertRaises(UserError):
-            avoir.action_post()
+            avoir.action_fyscalys_send()
 
     def test_export_type_when_all_lines_group_e(self):
         """Toutes les lignes au groupe E (exportation) : type EV, pas FV."""

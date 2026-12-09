@@ -63,6 +63,12 @@ class FyscalysTestCommon(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # L'utilisateur de test du socle d'Odoo (« accountman ») a Comptabilité : Administrateur, qui
+        # n'implique plus Normalisation DGI : Administrateur depuis le 09/12/2026 (décision du client :
+        # comptabilité et DGI sont des sujets complètement séparés) — à assigner ici explicitement, comme
+        # pour un vrai utilisateur, plutôt que de compter sur une implication retirée exprès.
+        group_field = "group_ids" if "group_ids" in cls.env.user._fields else "groups_id"
+        cls.env.user.sudo().write({group_field: [(4, cls.env.ref("fyscalys_sfe.group_fyscalys_manager").id)]})
         company = cls.company_data["company"]
         cdf = cls.env.ref("base.CDF", raise_if_not_found=False) \
             or cls.env["res.currency"].with_context(active_test=False).search([("name", "=", "CDF")], limit=1)
