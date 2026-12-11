@@ -83,6 +83,17 @@ class AccountMove(models.Model):
                         dgi=cdf.format(dgi_total)))
 
     def _post(self, soft=True):
+        # Avoir dont l'origine est déjà connue (reversed_entry_id) mais sans nature DGI choisie :
+        # RAN (annulation) par défaut, modifiable en remettant l'avoir en brouillon (décision du
+        # 11/12/2026, demande d'un client : un remboursement de caisse POS pose automatiquement
+        # reversed_entry_id, de lui-même, via le cœur d'Odoo — mais rien n'y choisit la nature DGI,
+        # et le "required" de la vue ne s'applique pas à une facture postée par du code plutôt que
+        # par le formulaire). S'applique à toute origine déjà connue, quelle que soit sa provenance
+        # (POS, module de liaison comme fyscalys_sfe_comercom, ou choix manuel).
+        for move in self:
+            if (move.move_type == "out_refund" and not move.fyscalys_reference_type
+                    and move.reversed_entry_id and move.reversed_entry_id.fyscalys_state == "done"):
+                move.fyscalys_reference_type = "RAN"
         candidates = self._fyscalys_to_normalize()
         # Les contrôles de complétude DGI (client, articles, taux, caisse) ne bloquent la validation que pour
         # un utilisateur du groupe « Normalisation DGI » (décision du 07/12/2026, demande du DAF : un facturier

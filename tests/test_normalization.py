@@ -83,6 +83,22 @@ class TestNormalization(FyscalysTestCommon):
         payload = self._payload(avoir)
         self.assertEqual(payload["reference"], origin.fyscalys_code)
 
+    def test_credit_note_origin_known_defaults_to_ran(self):
+        """Avoir dont la facture d'origine est déjà connue (reversed_entry_id posé par un autre
+        circuit, ex. un remboursement de caisse POS côté cœur d'Odoo) mais sans nature DGI choisie :
+        RAN posé automatiquement avant la validation (décision du 11/12/2026)."""
+        origin = self._create_invoice([(1, 1000)])
+        with patch.object(fc, "normalize", fake_normalize()):
+            origin.action_post()
+        self.assertEqual(origin.fyscalys_state, "done")
+
+        avoir = self._create_invoice([(1, 1000)], move_type="out_refund", reversed_entry_id=origin.id)
+        self.assertFalse(avoir.fyscalys_reference_type)
+        with patch.object(fc, "normalize", fake_normalize()):
+            avoir.action_post()
+        self.assertEqual(avoir.fyscalys_reference_type, "RAN")
+        self.assertEqual(avoir.fyscalys_state, "done")
+
     def test_credit_note_against_unnormalized_origin_blocked(self):
         """Un avoir COR/RAN/RAM exige une facture d'origine déjà normalisée (exigence DGI 1.26/2.1.g) :
         normalisation manuelle désactivée, la facture d'origine reste « À normaliser », jamais envoyée.
