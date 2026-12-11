@@ -1,6 +1,6 @@
 {
     "name": "Fyscalys SFE – Facture normalisée DGI (RDC)",
-    "version": "18.0.1.31.0",
+    "version": "18.0.1.32.0",
     "summary": "Factures, avoirs et acomptes normalisés DGI (RDC, e-MCF) : code DEF/DGI et QR sur vos factures Odoo",
     "description": """
 Fyscalys SFE pour Odoo
@@ -13,7 +13,7 @@ Nécessite un abonnement Fyscalys SFE et une clé partenaire délivrée par Fysc
 """,
     "category": "Accounting/Localizations/EDI",
     "author": "Fyscalys",
-    "website": "https://fyscalys.org",
+    "website": "https://github.com/Masshen/fyscalys-sfe/blob/18.0/docs/README.md",
     "license": "OPL-1",
     "development_status": "Production/Stable",
     "depends": ["account"],
@@ -29,6 +29,7 @@ Nécessite un abonnement Fyscalys SFE et une clé partenaire délivrée par Fysc
         "wizard/fyscalys_company_wizard_views.xml",
         "wizard/fyscalys_template_wizard_views.xml",
         "wizard/fyscalys_instant_warning_wizard_views.xml",
+        "wizard/fyscalys_unblock_warning_wizard_views.xml",
         "views/res_config_settings_views.xml",
         "views/account_tax_views.xml",
         "views/account_journal_views.xml",

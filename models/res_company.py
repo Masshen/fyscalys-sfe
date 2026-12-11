@@ -67,6 +67,9 @@ class ResCompany(models.Model):
     # Choix fait dans la case « Ne plus afficher cet avertissement » de l'assistant de désactivation
     # (fyscalys_instant_warning_wizard) : passe directement en manuel la prochaine fois, sans repasser par lui.
     fyscalys_instant_warning_ack = fields.Boolean(copy=False)
+    # Même mécanisme, pour l'assistant de désactivation du blocage des factures non normalisées
+    # (fyscalys_unblock_warning_wizard, décision du 11/12/2026).
+    fyscalys_unblock_warning_ack = fields.Boolean(copy=False)
     fyscalys_payment_method = fields.Selection(
         [("CREDIT", "Crédit (paiement différé)"), ("ESPECES", "Espèces"), ("VIREMENT", "Virement"),
          ("MOBILEMONEY", "Mobile money"), ("CARTEBANCAIRE", "Carte bancaire"), ("CHEQUES", "Chèques"), ("AUTRE", "Autres")],

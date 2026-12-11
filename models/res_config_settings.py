@@ -41,9 +41,30 @@ class ResConfigSettings(models.TransientModel):
         return self.company_id.action_fyscalys_save_number_format()
 
     fyscalys_payment_method = fields.Selection(related="company_id.fyscalys_payment_method", readonly=False)
-    fyscalys_block_unnormalized = fields.Boolean(related="company_id.fyscalys_block_unnormalized", readonly=False)
+    fyscalys_block_unnormalized = fields.Boolean(related="company_id.fyscalys_block_unnormalized")
     fyscalys_template_name = fields.Char(related="company_id.fyscalys_template_name")
     fyscalys_instant_normalization = fields.Boolean(related="company_id.fyscalys_instant_normalization")
+
+    def action_fyscalys_disable_block_unnormalized(self):
+        """Désactive le blocage des factures non normalisées, après confirmation du risque (sauf si déjà acceptée)."""
+        self.ensure_one()
+        if self.company_id.fyscalys_unblock_warning_ack:
+            self.company_id.fyscalys_block_unnormalized = False
+            return {"type": "ir.actions.client", "tag": "soft_reload"}
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Désactiver le blocage des factures non normalisées ?"),
+            "res_model": "fyscalys.unblock.warning.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_company_id": self.company_id.id},
+        }
+
+    def action_fyscalys_enable_block_unnormalized(self):
+        """Réactiver le blocage ne présente aucun risque : pas de confirmation."""
+        self.ensure_one()
+        self.company_id.fyscalys_block_unnormalized = True
+        return {"type": "ir.actions.client", "tag": "soft_reload"}
 
     def action_fyscalys_disable_instant(self):
         """Désactive la normalisation instantanée, après confirmation du risque (sauf si déjà acceptée)."""
@@ -65,14 +86,6 @@ class ResConfigSettings(models.TransientModel):
         self.ensure_one()
         self.company_id.fyscalys_instant_normalization = True
         return {"type": "ir.actions.client", "tag": "soft_reload"}
-
-    @api.onchange("fyscalys_block_unnormalized")
-    def _onchange_fyscalys_block_unnormalized(self):
-        if self.fyscalys_company_id and not self.fyscalys_block_unnormalized:
-            return {"warning": {"title": _("Contraire aux règles de la DGI"), "message": _(
-                "Une facture validée mais pas encore normalisée n'a ni code DEF/DGI ni QR. La remettre au client va à "
-                "l'encontre des règles de la DGI (SFE 1.5) : la facture n'a pas de valeur fiscale et l'entreprise "
-                "s'expose à des sanctions. Laissez ce contrôle actif, sauf besoin ponctuel et maîtrisé.")}}
 
     @api.onchange("fyscalys_rate_mode")
     def _onchange_fyscalys_rate_mode(self):

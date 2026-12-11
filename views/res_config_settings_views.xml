@@ -52,9 +52,19 @@
           </setting>
           <setting string="Factures non normalisées" invisible="not fyscalys_company_id"
                    help="Exigence DGI : une facture ne doit pas être remise au client sans son code DEF/DGI.">
-            <field name="fyscalys_block_unnormalized"/>
-            <div class="text-danger mt-1" invisible="fyscalys_block_unnormalized">
-              Contrôle désactivé : des factures sans code DEF/DGI peuvent être imprimées et envoyées, contrairement aux règles de la DGI.
+            <div class="content-group">
+              <div class="mt-2">
+                <field name="fyscalys_block_unnormalized" widget="boolean_toggle" readonly="1" nolabel="1" class="d-inline"/>
+                <span invisible="not fyscalys_block_unnormalized">Activé</span>
+                <span invisible="fyscalys_block_unnormalized" class="text-danger">Désactivé</span>
+              </div>
+              <button name="action_fyscalys_disable_block_unnormalized" type="object" class="btn-link mt-1"
+                      string="Désactiver le contrôle" invisible="not fyscalys_block_unnormalized"/>
+              <button name="action_fyscalys_enable_block_unnormalized" type="object" class="btn-link mt-1"
+                      string="Réactiver le contrôle" invisible="fyscalys_block_unnormalized"/>
+              <div class="text-danger mt-1" invisible="fyscalys_block_unnormalized">
+                Contrôle désactivé : des factures sans code DEF/DGI peuvent être imprimées et envoyées, contrairement aux règles de la DGI.
+              </div>
             </div>
           </setting>
           <setting string="Normalisation instantanée" invisible="not fyscalys_company_id"
