@@ -62,6 +62,9 @@
         <button name="action_fyscalys_force_resend" type="object" string="Renvoyer malgré tout" class="btn-secondary"
                 groups="fyscalys_sfe.group_fyscalys_manager" invisible="fyscalys_state != 'check'"
                 confirm="La DGI a peut-être déjà enregistré cette facture. Ne la renvoyez qu'après avoir vérifié sur le portail DGI qu'elle n'y figure pas. Continuer ?"/>
+        <button name="action_fyscalys_template_print" type="object" string="Imprimer avec Fyscalys" class="btn-secondary"
+                groups="fyscalys_sfe.group_fyscalys_user" invisible="fyscalys_state != 'done' or not fyscalys_template_ready"/>
+        <field name="fyscalys_template_ready" invisible="1"/>
       </xpath>
       <xpath expr="//header" position="after">
         <div class="alert alert-warning mb-0" role="alert" groups="fyscalys_sfe.group_fyscalys_user"

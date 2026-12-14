@@ -139,6 +139,13 @@ class AccountMove(models.Model):
              "articles de la facture d'origine, à son prix, dans la limite des quantités restantes, même devise "
              "et même taux. RRR (remise, ristourne, rabais) : pas de facture de référence, lignes libres.")
     fyscalys_reference_type_applicable = fields.Boolean(compute="_compute_fyscalys_reference_type_applicable")
+    # Modèle de facture Fyscalys retenu par la société (Paramètres › Fyscalys SFE › Modèles de facture).
+    fyscalys_template_ready = fields.Boolean(compute="_compute_fyscalys_template_ready")
+
+    @api.depends("company_id.fyscalys_template_id")
+    def _compute_fyscalys_template_ready(self):
+        for move in self:
+            move.fyscalys_template_ready = bool(move.company_id.fyscalys_template_id)
 
     @api.depends("company_id", "move_type")
     def _compute_fyscalys_payment_method(self):
@@ -720,3 +727,120 @@ class AccountMove(models.Model):
         if outlet.token_state == "expired":
             raise UserError(_("Le jeton e-MCF de la caisse « %s » a expiré : renseignez un nouveau jeton.", outlet.name))
         return outlet.mcf_token.strip()
+
+    # ─── Impression avec le modèle Fyscalys (contrat InvoiceDataTemplate de l'application) ──────
+
+    def _fyscalys_template_data(self):
+        """Données de la facture (InvoiceDataTemplate, FyscalysMobile/docs/CONTRAT-MODELES-FACTURE.md)
+        pour le service de rendu Fyscalys : montants dans la devise de la facture, exactement ceux déjà
+        affichés par Odoo (jamais recalculés en CDF) ; seuls totalCDF/usdRate/exchangeRate portent la
+        conversion, pour l'équivalent exigé par la DGI (cas 26). Les éléments de sécurité DGI ne sont pas
+        envoyés : Fyscalys les reprend de la normalisation (uid)."""
+        self.ensure_one()
+        company, partner = self.company_id, self.commercial_partner_id
+        lines_data, specific_total, has_discount = [], 0.0, False
+        for line in self._fyscalys_product_lines():
+            product = line.product_id
+            vat = line._fyscalys_vat()
+            group = line.fyscalys_dgi_group_id
+            dgi_type = "TAX" if group and group.is_specific_tax else (product.fyscalys_dgi_type or "BIE")
+            net_unit = line.price_unit * (1 - (line.discount or 0.0) / 100.0)
+            has_discount = has_discount or bool(line.discount)
+            specific_taxes = []
+            specific = line.tax_ids.filtered("fyscalys_specific")
+            if specific:
+                res = line.tax_ids.compute_all(net_unit, currency=self.currency_id, quantity=line.quantity,
+                                               product=product, partner=partner, is_refund=self.move_type == "out_refund")
+                details = {t["id"]: t for t in res["taxes"]}
+                for tax in specific:
+                    amount = abs(details.get(tax.id, {}).get("amount") or 0.0)
+                    specific_taxes.append({"name": tax.name, "rate": tax.amount, "amount": amount, "deductible": False})
+                    specific_total += amount
+            lines_data.append({
+                "designation": product.fyscalys_dgi_name or line.name or product.display_name or "",
+                "code": product.fyscalys_dgi_code or product.default_code or str(product.id or line.id),
+                "type": dgi_type,
+                "taxGroup": group.code if group else "",
+                "taxGroupLabel": group.label if group else "",
+                "barcode": product.barcode or "",
+                "qty": line.quantity,
+                "unitPrice": line.price_unit,
+                "netUnitPrice": net_unit,
+                "hasDiscount": bool(line.discount),
+                "tvaRate": vat.amount if vat else 0.0,
+                "totalHT": line.price_subtotal,
+                "specificTaxes": specific_taxes,
+            })
+
+        tax_groups = {}
+        for data in lines_data:
+            if not data["taxGroup"]:
+                continue
+            g = tax_groups.setdefault(data["taxGroup"], {
+                "taxGroup": data["taxGroup"], "vatPercent": data["tvaRate"] / 100.0, "totalHT": 0.0, "totalVAT": 0.0})
+            g["totalHT"] += data["totalHT"]
+            g["totalVAT"] += round(data["totalHT"] * data["tvaRate"] / 100.0, 2)
+
+        date = self._get_invoice_currency_rate_date()
+        cdf = company._fyscalys_cdf()
+        is_cdf = self.currency_id == cdf
+        usd = self.env.ref("base.USD", raise_if_not_found=False)
+        total_cdf = self.fyscalys_dgi_total or (
+            self._fyscalys_company_to_cdf(abs(self.amount_total_signed), date) if is_cdf or self.currency_id == self.company_currency_id else 0.0)
+
+        outlet = self.fyscalys_outlet_id.sudo()
+        origin = self.reversed_entry_id
+        if self.move_type != "out_refund":
+            reference = ""
+        elif self.fyscalys_reference_type == "RRR":
+            reference = "RRR"
+        else:
+            reference = origin.fyscalys_code or ""
+
+        return {
+            "type": self.fyscalys_dgi_type or TYPE_MAP.get(self.move_type, "FV"),
+            "number": self.fyscalys_print_name or self.name,
+            "date": format_date(self.env, self.invoice_date) if self.invoice_date else "",
+            "dueDate": format_date(self.env, self.invoice_date_due) if self.invoice_date_due else "",
+            # Le modèle imprime DUPLICATA dès la deuxième impression (SFE 1.8, 2.1 f).
+            "isDownloaded": bool(self.fyscalys_print_count),
+            "priceMode": "TTC" if any(t.price_include for t in self._fyscalys_product_lines().tax_ids) else "HT",
+            "currency": self.currency_id.name,
+            "isCredit": self.move_type == "out_refund",
+            "status": "FINALIZED",
+            "reference": reference,
+            "referenceType": self.fyscalys_reference_type or "",
+            "totalInWords": self.currency_id.amount_to_text(self.amount_total),
+            "notes": "\n".join(self._fyscalys_comments()),
+            "exchangeRate": self._fyscalys_cur_rate(date) if not is_cdf else 0,
+            "usdRate": (company._fyscalys_rate(usd, date) or 0) if usd and is_cdf else 0,
+            "exchangeDate": format_date(self.env, date),
+            "company": {
+                "name": company.name, "contact": "", "nif": company.vat or company.fyscalys_company_nif or "",
+                "regime": company.fyscalys_tax_regime or "",
+                "address": ", ".join(filter(None, [company.street, company.street2, company.city])),
+                "phone": company.phone or "", "email": company.email or "",
+            },
+            "outlet": {"name": outlet.name or "", "contact": outlet.user_id.name or "", "address": "",
+                       "operator": self.invoice_user_id.name or self.env.user.name},
+            # Libellé du type (« Personne morale »), comme l'application, pas le code DGI (« PM »).
+            "client": {"name": partner.name or "",
+                       "type": dict(partner._fields["fyscalys_client_type"].selection).get(partner.fyscalys_client_type, "") or "",
+                       "nif": partner.vat or "", "email": partner.email or "", "phone": partner.phone or "",
+                       "address": (partner.contact_address or "").replace("\n", ", ").strip(", ")},
+            "lines": lines_data,
+            "taxSummaries": list(tax_groups.values()),
+            "hasSpecificTax": specific_total > 0,
+            "hasDiscount": has_discount,
+            "payments": [] if self.move_type == "out_refund" else [
+                {"method": dict(DGI_PAYMENTS).get(self.fyscalys_payment_method, self.fyscalys_payment_method or ""),
+                 "amount": self.amount_total}],
+            "subtotalHT": self.amount_untaxed,
+            "totalTVA": self.amount_tax - specific_total,
+            "totalSpecificDeductible": 0.0,
+            "totalSpecificNonDeductible": specific_total,
+            "totalTTC": self.amount_total,
+            "netToPay": self.amount_total,
+            "totalCDF": total_cdf,
+        }
+

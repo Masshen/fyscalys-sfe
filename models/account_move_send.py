@@ -9,6 +9,7 @@
   elle est cherchée chez Fyscalys (GET /normalizations) avant tout renvoi, jamais renvoyée à l'aveugle.
 - Une facture « En attente DGI » est confirmée par son uid (PUT /normalizations/{uid}/confirm).
 """
+import base64
 import json
 import logging
 from datetime import timedelta
@@ -333,6 +334,28 @@ class AccountMove(models.Model):
         self.filtered(lambda m: m.fyscalys_state == "check").write(
             {"fyscalys_state": "to_send", "fyscalys_ambiguous": False, "fyscalys_uid": False})
         self.action_fyscalys_send()
+
+    def action_fyscalys_template_print(self):
+        """Imprime la facture normalisée avec le modèle Fyscalys retenu par la société : PDF produit par
+        le service de rendu Fyscalys (le même que l'impression de l'application, éléments DGI de la
+        normalisation), joint à la facture et proposé au téléchargement."""
+        self.ensure_one()
+        company = self.company_id
+        if self.fyscalys_state != "done" or not self.fyscalys_uid:
+            raise UserError(_("Seule une facture normalisée (code DEF/DGI reçu) peut être imprimée avec le modèle Fyscalys."))
+        if not company.fyscalys_template_id:
+            raise UserError(_("Aucun modèle Fyscalys n'est retenu : Paramètres › Fyscalys SFE › Modèles de facture › "
+                              "Choisir le modèle."))
+        pdf = fyscalys_client.render_template(company, company.fyscalys_template_id, self._fyscalys_template_data(),
+                                              normalization_uid=self.fyscalys_uid)
+        # SFE 1.8 et 2.1 f : la première impression est l'original, les suivantes des duplicatas.
+        self.sudo().fyscalys_print_count += 1
+        attachment = self.env["ir.attachment"].create({
+            "name": f"{self.fyscalys_print_name or self.name} ({company.fyscalys_template_name or 'modèle Fyscalys'}).pdf",
+            "type": "binary", "datas": base64.b64encode(pdf),
+            "res_model": "account.move", "res_id": self.id, "mimetype": "application/pdf",
+        })
+        return {"type": "ir.actions.act_url", "url": f"/web/content/{attachment.id}?download=true", "target": "self"}
 
     @api.model
     def _cron_fyscalys_retry(self):

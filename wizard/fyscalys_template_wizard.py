@@ -16,16 +16,16 @@ class FyscalysTemplateChoice(models.TransientModel):
     template_type = fields.Char("Type")
     reference_version = fields.Integer("Version HTML de référence")
 
-    @api.depends("name", "reference_version")
+    @api.depends("name")
     def _compute_display_name(self):
         for choice in self:
-            choice.display_name = choice.name if choice.reference_version else \
-                _("%s (pas encore de HTML de référence)", choice.name)
+            choice.display_name = choice.name
 
 
 class FyscalysTemplateWizard(models.TransientModel):
     """Choisir, parmi les modèles de facture de la société chez Fyscalys, celui qu'on retient dans
-    Odoo (mémorisé sur la société ; l'application à l'impression reste à faire, voir TODO.md)."""
+    Odoo (mémorisé sur la société) : bouton « Imprimer avec Fyscalys » des factures normalisées,
+    rendu par le service de rendu Fyscalys."""
     _name = "fyscalys.template.wizard"
     _description = "Choisir le modèle de facture Fyscalys"
 
@@ -63,9 +63,6 @@ class FyscalysTemplateWizard(models.TransientModel):
         self.ensure_one()
         if not self.choice_id:
             raise UserError(_("Choisissez un modèle (ou utilisez « Ne rien retenir » pour revenir au modèle Odoo seul)."))
-        if not self.choice_id.reference_version:
-            raise UserError(_("Ce modèle n'a pas encore de HTML de référence (enregistrez-le au moins une fois "
-                              "dans l'éditeur Fyscalys)."))
         self.company_id.write({
             "fyscalys_template_id": self.choice_id.fyscalys_id,
             "fyscalys_template_name": self.choice_id.name,

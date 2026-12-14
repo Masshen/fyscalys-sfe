@@ -281,3 +281,26 @@ def issue_embed_token(company, user_name=None, user_email=None):
     if user:
         body["user"] = user
     return _call("POST", url, key, "/partner/embed-tokens", json=body)
+
+
+def render_template(company, template_id, invoice, normalization_uid=None):
+    """POST /partner/templates/{id}/render (droit templates:read) : la facture rendue en PDF par le
+    service de rendu Fyscalys, exactement comme l'impression de l'application Fyscalys. Avec
+    l'uid de la normalisation, les éléments DGI imprimés sont ceux enregistrés par Fyscalys."""
+    url, key = _base(company)
+    body = {"invoice": invoice, "format": "pdf"}
+    if normalization_uid:
+        body["normalization"] = normalization_uid
+    try:
+        res = requests.post(f"{url}/partner/templates/{template_id}/render", json=body, timeout=90,
+                            headers={"X-Api-Key": key, "Accept": "application/pdf, application/json"})
+    except requests.RequestException as e:
+        raise UserError(_("Fyscalys injoignable : %s", e)) from e
+    if res.status_code >= 400 or not res.content.startswith(b"%PDF-"):
+        _logger.warning("Fyscalys rendu du modèle %s refusé (%s) : %s", template_id, res.status_code, res.text[:1000])
+        if res.status_code in (502, 503):
+            raise UserError(_("Le service d'impression Fyscalys est momentanément indisponible : réessayez "
+                              "dans quelques minutes, ou imprimez avec le modèle Odoo."))
+        raise _error(res, _json(res))
+    return res.content
+
