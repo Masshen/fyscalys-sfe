@@ -202,14 +202,22 @@ def token_claims(token):
 
 # ─── Normalisation ──────────────────────────────────────────────────────────
 
-def normalize(company, data_request, mcf_token):
+def normalize(company, data_request, mcf_token, outlet_fyscalys_id=None):
     """POST /normalizations : même appel que les applications Fyscalys.
+
+    outlet_fyscalys_id (en-tête X-Fyscalys-Outlet) : identifiant Fyscalys de la caisse, pour lever
+    l'ambiguïté quand plusieurs caisses partagent le même jeton e-MCF — l'API retombe alors, sans
+    cet en-tête, sur une caisse devinée par le seul jeton, pas forcément la bonne (REMARQUES-API.md
+    point 34, API `develop` commit 721d7b0, 10/12/2026 : desktop et partenaires ne l'envoyaient pas
+    encore). Omis si la caisse n'a pas (encore) d'identifiant Fyscalys connu.
 
     Lève FyscalysNotSent, FyscalysRefused ou FyscalysUnknown selon ce que l'on sait de l'envoi.
     """
     url, key = _base(company)
     headers = {"X-Api-Key": key, "X-Mcf-Token": mcf_token, "Accept": "application/ld+json",
                "Content-Type": "application/ld+json"}
+    if outlet_fyscalys_id:
+        headers["X-Fyscalys-Outlet"] = str(outlet_fyscalys_id)
     body = {"dataRequest": data_request, "company": f"/api/companies/{company.fyscalys_company_id}", "confirm": True}
     try:
         res = requests.post(f"{url}/normalizations", json=body, headers=headers, timeout=(10, TIMEOUT))

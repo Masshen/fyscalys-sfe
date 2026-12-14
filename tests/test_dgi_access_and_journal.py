@@ -282,16 +282,38 @@ class TestDgiCreditNoteOnUnnormalizedOrigin(FyscalysTestCommon):
             avoir.action_fyscalys_send()
 
     def test_credit_note_origin_fields_editable_in_dgi_tab(self):
-        """Décision du 14/12/2026 (demande du client) : le type d'avoir et la facture d'origine sont
-        aussi modifiables depuis l'onglet DGI (comme la caisse), même une fois l'avoir posté — pour ne
-        pas avoir à le remettre en brouillon quand un circuit externe (retour marchandise,
-        remboursement de caisse POS) l'a laissé sans ces informations. Le groupe reste visible même
-        sans origine déjà choisie (sinon rien à compléter)."""
+        """Décision du 14/12/2026 (demande du client) : le type d'avoir est modifiable depuis l'onglet
+        DGI (comme la caisse), même une fois l'avoir posté — pour ne pas avoir à le remettre en
+        brouillon quand un circuit externe (retour marchandise, remboursement de caisse POS) l'a
+        laissé sans type choisi. Le groupe reste visible même sans origine déjà choisie (sinon rien à
+        compléter)."""
+        import re
         arch = self.env.ref("fyscalys_sfe.view_move_form_fyscalys").arch
         self.assertIn("""string="Facture de base" invisible="move_type != 'out_refund'\"""", arch,
                       "Le groupe doit rester visible même sans facture d'origine déjà choisie.")
-        base_section = arch.split('string="Facture de base"')[1].split("</group>\n          </group>")[0]
-        self.assertNotIn('readonly="1"', base_section,
-                         "Le type d'avoir et la facture d'origine ne doivent plus être verrouillés en permanence.")
-        self.assertIn("readonly=\"fyscalys_state in ('pending', 'done')\"", base_section,
+        base_section = arch.split('string="Facture de base"')[1]
+        type_node = next(iter(re.findall(r'<field name="fyscalys_reference_type"[^/]*/>', base_section)), "")
+        self.assertNotIn('readonly="1"', type_node,
+                         "Le type d'avoir ne doit plus être verrouillé en permanence.")
+        self.assertIn("readonly=\"fyscalys_state in ('pending', 'done')\"", type_node,
                      "Même règle de modifiabilité que la caisse : verrouillé seulement une fois confirmé/normalisé.")
+
+    def test_credit_note_origin_field_locked_once_set(self):
+        """Décision du 14/12/2026 (demande du client) : contrairement au type d'avoir, la facture
+        d'origine ne doit être modifiable que tant qu'elle n'a pas encore de valeur — une fois
+        renseignée (automatiquement ou à la main), elle se verrouille aussitôt, pour qu'on ne puisse
+        jamais rattacher par erreur l'avoir à une autre facture que la bonne."""
+        import re
+        arch = self.env.ref("fyscalys_sfe.view_move_form_fyscalys").arch
+        base_section = arch.split('string="Facture de base"')[1]
+        origin_node = next(iter(re.findall(r'<field name="reversed_entry_id"[^/]*/>', base_section)), "")
+        self.assertIn("readonly=\"fyscalys_state in ('pending', 'done') or reversed_entry_id\"", origin_node,
+                     "La facture d'origine doit se verrouiller dès qu'elle est renseignée, pas seulement une fois normalisée.")
+
+    def test_credit_note_list_shows_dgi_columns(self):
+        """Décision du 14/12/2026 (demande du client) : la liste des avoirs doit afficher les mêmes
+        colonnes DGI que la liste des factures (N° DGI, code DEF/DGI, DEF NID, état) — la liste des
+        avoirs utilise sa propre vue (account.view_out_credit_note_tree), jamais héritée jusqu'ici."""
+        arch = self.env.ref("fyscalys_sfe.view_out_credit_note_tree_fyscalys").arch
+        for field_name in ("fyscalys_invoice_number", "fyscalys_code", "fyscalys_nim", "fyscalys_state"):
+            self.assertIn(f'<field name="{field_name}"', arch)

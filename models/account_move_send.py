@@ -200,7 +200,7 @@ class AccountMove(models.Model):
         })
         self._fyscalys_commit()
         try:
-            data = fyscalys_client.normalize(self.company_id, payload, token)
+            data = fyscalys_client.normalize(self.company_id, payload, token, self.fyscalys_outlet_id.sudo().fyscalys_id)
         except fyscalys_client.FyscalysNotSent as e:
             self.write({"fyscalys_state": "to_send", "fyscalys_error": str(e)})
             return

@@ -26,7 +26,7 @@ def fake_normalize(counter=None):
     traçables (reprend la demande reçue), sans rien envoyer de réel."""
     counter = counter if counter is not None else iter(range(1, 10_000))
 
-    def _normalize(company, data_request, mcf_token):
+    def _normalize(company, data_request, mcf_token, outlet_fyscalys_id=None):
         n = next(counter)
         return {
             "status": "confirmed", "uid": f"UID-TEST-{n}", "invoiceNumber": f"TEST-{n:04d}",

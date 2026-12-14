@@ -148,17 +148,20 @@
               <field name="fyscalys_print_count"/>
             </group>
           </group>
-          <!-- Avoir : sa facture de base et ses références DGI. Modifiables ici même après l'envoi
-               (comme la caisse ci-dessus) : un avoir créé par un circuit externe (retour marchandise,
-               remboursement de caisse POS) peut arriver ici sans type ni origine choisis — plutôt que
-               d'obliger à remettre l'avoir en brouillon pour les corriger, on les complète directement
-               depuis cet onglet, avant de cliquer « Normaliser (DGI) » (décision du 14/12/2026). -->
+          <!-- Avoir : sa facture de base et ses références DGI. Le type reste modifiable ici même
+               après l'envoi (comme la caisse ci-dessus), pour compléter un avoir créé par un circuit
+               externe (retour marchandise, remboursement de caisse POS) sans repasser par le brouillon.
+               La facture d'origine, elle, n'est modifiable que tant qu'elle n'a pas encore de valeur :
+               une fois renseignée (automatiquement ou à la main), elle se verrouille aussitôt — jamais
+               l'occasion de rattacher l'avoir à la mauvaise facture par erreur une fois la bonne déjà
+               posée (décision du 14/12/2026). Les deux se verrouillent aussi, comme avant, une fois la
+               normalisation en attente ou faite. -->
           <group string="Facture de base" invisible="move_type != 'out_refund'">
             <group>
               <field name="fyscalys_reference_type" string="Type d'avoir (DGI)"
                      readonly="fyscalys_state in ('pending', 'done')"/>
               <field name="reversed_entry_id" string="Facture d'origine"
-                     readonly="fyscalys_state in ('pending', 'done')"
+                     readonly="fyscalys_state in ('pending', 'done') or reversed_entry_id"
                      invisible="fyscalys_reference_type in (False, 'RRR')"
                      options="{'no_create': True}"
                      domain="[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
@@ -194,6 +197,25 @@
     <field name="name">account.move.list.fyscalys</field>
     <field name="model">account.move</field>
     <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+    <field name="arch" type="xml">
+      <field name="status_in_payment" position="after">
+        <field name="fyscalys_invoice_number" string="N° DGI" optional="show" groups="fyscalys_sfe.group_fyscalys_user"/>
+        <field name="fyscalys_code" string="Code DEF/DGI" optional="hide" groups="fyscalys_sfe.group_fyscalys_user"/>
+        <field name="fyscalys_nim" string="DEF NID" optional="hide" groups="fyscalys_sfe.group_fyscalys_user"/>
+        <field name="fyscalys_state" widget="badge" optional="show" groups="fyscalys_sfe.group_fyscalys_user"
+               decoration-success="fyscalys_state == 'done'" decoration-danger="fyscalys_state == 'error'"
+               decoration-warning="fyscalys_state in ('to_send', 'pending', 'sending', 'check')"/>
+      </field>
+    </field>
+  </record>
+
+  <!-- Même colonnes DGI que la liste des factures, pour la liste des avoirs (14/12/2026, demande du
+       client) : la liste des avoirs utilise une vue distincte (account.view_out_credit_note_tree),
+       jamais héritée jusqu'ici — rien ne s'affichait. -->
+  <record id="view_out_credit_note_tree_fyscalys" model="ir.ui.view">
+    <field name="name">account.move.credit.note.list.fyscalys</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_out_credit_note_tree"/>
     <field name="arch" type="xml">
       <field name="status_in_payment" position="after">
         <field name="fyscalys_invoice_number" string="N° DGI" optional="show" groups="fyscalys_sfe.group_fyscalys_user"/>

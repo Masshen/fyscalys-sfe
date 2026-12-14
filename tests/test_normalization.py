@@ -2,7 +2,7 @@
 `fyscalys_client.normalize` simulé — aucun appel réseau, rejoue plusieurs cas de `.dev/recette_sfe.py`
 comme des assertions vérifiées automatiquement plutôt qu'une sortie à relire à la main. Les tests contre
 la vraie API (homologation) sont dans `test_homologation.py`, à la demande seulement."""
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from odoo import fields
 from odoo.tests import tagged
@@ -15,6 +15,60 @@ from .common import FyscalysTestCommon, fake_normalize
 
 @tagged("post_install", "-at_install")
 class TestNormalization(FyscalysTestCommon):
+
+    def test_outlet_fyscalys_id_sent_with_normalization(self):
+        """L'identifiant Fyscalys de la caisse part avec chaque normalisation (REMARQUES-API.md point
+        34, 10/12/2026) : sans lui, l'API peut deviner la mauvaise caisse quand plusieurs partagent le
+        même jeton e-MCF. Sans identifiant connu pour la caisse (cas le plus courant pour l'instant,
+        aucune caisse synchronisée dans ces tests), rien n'est envoyé en trop (ni erreur)."""
+        result = {"status": "confirmed", "uid": "UID-TEST", "invoiceNumber": "TEST-0001",
+                  "dataResponse": {"codeDEFDGI": "CODE-TEST", "counters": "1/1", "nim": "CD01002931-1",
+                                    "dateTime": "2026-12-14 10:00:00",
+                                    "qrCode": "RDCF01;TEST;CODE;A1621767D;20261214100000"},
+                  "total": {"total": 1160.0, "vtotal": 160.0}}
+        move = self._create_invoice([(1, 1000)])
+        mock_normalize = MagicMock(return_value=result)
+        with patch.object(fc, "normalize", mock_normalize):
+            move.action_post()
+        self.assertEqual(move.fyscalys_state, "done")
+        self.assertEqual(mock_normalize.call_args.args[3], self.outlet.fyscalys_id,
+                         "Sans identifiant Fyscalys connu pour la caisse, rien n'est envoyé en trop.")
+
+        self.outlet.fyscalys_id = "42"
+        move2 = self._create_invoice([(1, 1000)])
+        mock_normalize2 = MagicMock(return_value=result)
+        with patch.object(fc, "normalize", mock_normalize2):
+            move2.action_post()
+        self.assertEqual(mock_normalize2.call_args.args[3], "42")
+
+    def test_normalize_sends_outlet_header_when_known(self):
+        """Niveau en dessous du test précédent : l'en-tête HTTP lui-même (X-Fyscalys-Outlet), pas
+        seulement l'argument Python passé à fyscalys_client.normalize."""
+        import requests
+
+        class FakeResponse:
+            status_code = 200
+            content = b'{"status": "confirmed", "uid": "U1"}'
+            text = ""
+
+            def json(self):
+                return {"status": "confirmed", "uid": "U1"}
+
+        captured = {}
+
+        def fake_post(url, json=None, headers=None, timeout=None):
+            captured["headers"] = headers
+            return FakeResponse()
+
+        company = self.env.company
+        company.fyscalys_api_url = "https://example.test/api"
+        company.fyscalys_api_key = "fysk_test"
+        with patch.object(requests, "post", fake_post):
+            fc.normalize(company, {"items": []}, "tok")
+        self.assertNotIn("X-Fyscalys-Outlet", captured["headers"])
+        with patch.object(requests, "post", fake_post):
+            fc.normalize(company, {"items": []}, "tok", "99")
+        self.assertEqual(captured["headers"]["X-Fyscalys-Outlet"], "99")
 
     def test_simple_invoice_normalized(self):
         """Cas de base (recette 1) : une ligne, groupe B, TVA 16 %, confirmée, code DEF/DGI enregistré."""
