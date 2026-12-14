@@ -148,13 +148,23 @@
               <field name="fyscalys_print_count"/>
             </group>
           </group>
-          <!-- Avoir : sa facture de base et ses références DGI. -->
-          <group string="Facture de base" invisible="move_type != 'out_refund' or not reversed_entry_id">
+          <!-- Avoir : sa facture de base et ses références DGI. Modifiables ici même après l'envoi
+               (comme la caisse ci-dessus) : un avoir créé par un circuit externe (retour marchandise,
+               remboursement de caisse POS) peut arriver ici sans type ni origine choisis — plutôt que
+               d'obliger à remettre l'avoir en brouillon pour les corriger, on les complète directement
+               depuis cet onglet, avant de cliquer « Normaliser (DGI) » (décision du 14/12/2026). -->
+          <group string="Facture de base" invisible="move_type != 'out_refund'">
             <group>
-              <field name="fyscalys_reference_type" readonly="1"/>
-              <field name="reversed_entry_id" string="Facture Odoo" readonly="1"/>
+              <field name="fyscalys_reference_type" string="Type d'avoir (DGI)"
+                     readonly="fyscalys_state in ('pending', 'done')"/>
+              <field name="reversed_entry_id" string="Facture d'origine"
+                     readonly="fyscalys_state in ('pending', 'done')"
+                     invisible="fyscalys_reference_type in (False, 'RRR')"
+                     options="{'no_create': True}"
+                     domain="[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
+                              ('fyscalys_state', '=', 'done'), ('commercial_partner_id', '=', commercial_partner_id)]"/>
             </group>
-            <group>
+            <group invisible="not reversed_entry_id">
               <field name="fyscalys_origin_number"/>
               <field name="fyscalys_origin_code"/>
             </group>

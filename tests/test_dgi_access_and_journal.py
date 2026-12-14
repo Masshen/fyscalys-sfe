@@ -280,3 +280,18 @@ class TestDgiCreditNoteOnUnnormalizedOrigin(FyscalysTestCommon):
         self.assertEqual(avoir.fyscalys_state, "to_send")
         with self.assertRaises(UserError):
             avoir.action_fyscalys_send()
+
+    def test_credit_note_origin_fields_editable_in_dgi_tab(self):
+        """Décision du 14/12/2026 (demande du client) : le type d'avoir et la facture d'origine sont
+        aussi modifiables depuis l'onglet DGI (comme la caisse), même une fois l'avoir posté — pour ne
+        pas avoir à le remettre en brouillon quand un circuit externe (retour marchandise,
+        remboursement de caisse POS) l'a laissé sans ces informations. Le groupe reste visible même
+        sans origine déjà choisie (sinon rien à compléter)."""
+        arch = self.env.ref("fyscalys_sfe.view_move_form_fyscalys").arch
+        self.assertIn("""string="Facture de base" invisible="move_type != 'out_refund'\"""", arch,
+                      "Le groupe doit rester visible même sans facture d'origine déjà choisie.")
+        base_section = arch.split('string="Facture de base"')[1].split("</group>\n          </group>")[0]
+        self.assertNotIn('readonly="1"', base_section,
+                         "Le type d'avoir et la facture d'origine ne doivent plus être verrouillés en permanence.")
+        self.assertIn("readonly=\"fyscalys_state in ('pending', 'done')\"", base_section,
+                     "Même règle de modifiabilité que la caisse : verrouillé seulement une fois confirmé/normalisé.")
