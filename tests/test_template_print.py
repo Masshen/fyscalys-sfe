@@ -45,7 +45,7 @@ class TestTemplatePrint(FyscalysTestCommon):
         # PDF joint à la facture et proposé au téléchargement ; impression comptée (duplicata ensuite).
         attachment = self.env["ir.attachment"].search([("res_model", "=", "account.move"), ("res_id", "=", move.id),
                                                        ("mimetype", "=", "application/pdf")], limit=1, order="id desc")
-        self.assertEqual(attachment.raw, PDF)
+        self.assertEqual(attachment.raw.content, PDF)
         self.assertIn(f"/web/content/{attachment.id}", action["url"])
         self.assertEqual(move.fyscalys_print_count, 1)
 

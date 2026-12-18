@@ -81,17 +81,17 @@
   </record>
 
   <!-- Facturation › Produits utilise une autre vue liste que celle de Ventes (ci-dessus) : même ajout.
-       En 18, c'est une seule vue account.product_template_view_tree (en 19, elle est scindée en
-       product_template_list_view_sellable_inherit / …purchasable_inherit : voir develop). -->
+       Depuis la 19 (encore vrai en 20), c'est product_template_list_view_sellable_inherit, pas l'ancienne
+       vue unique account.product_template_view_tree de la 18 (voir la branche odoo-18). -->
   <record id="product_template_list_view_fyscalys_account" model="ir.ui.view">
     <field name="name">product.template.list.fyscalys.account</field>
     <field name="model">product.template</field>
-    <field name="inherit_id" ref="account.product_template_view_tree"/>
+    <field name="inherit_id" ref="account.product_template_list_view_sellable_inherit"/>
     <field name="arch" type="xml">
-      <field name="list_price" position="after">
+      <xpath expr="//field[@name='taxes_id']" position="after">
         <field name="fyscalys_dgi_type" optional="hide"/>
         <field name="fyscalys_dgi_group_id" optional="show"/>
-      </field>
+      </xpath>
     </field>
   </record>
 

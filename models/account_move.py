@@ -244,7 +244,7 @@ class AccountMove(models.Model):
                 continue
             try:
                 png = move._fyscalys_qr_png(value)
-                move.fyscalys_qr_image = base64.b64encode(png)
+                move.fyscalys_qr_image = base64.b64encode(png).decode()
             except Exception:
                 # Même garde-fou que _compute_fyscalys_qr_url : jamais bloquer l'ouverture de la facture
                 # pour un aperçu accessoire (le QR imprimé, lui, utilise fyscalys_qr_url et son repli).

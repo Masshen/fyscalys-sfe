@@ -27,6 +27,9 @@ class ResCompany(models.Model):
     fyscalys_company_id = fields.Char("Identifiant société Fyscalys", readonly=True, copy=False)
     fyscalys_company_name = fields.Char("Société Fyscalys", readonly=True, copy=False)
     fyscalys_company_nif = fields.Char("NIF chez Fyscalys", readonly=True, copy=False)
+    # Le champ générique res.company.company_registry (RCCM, etc.) a disparu en Odoo 20 (remplacé par
+    # company_details, un bloc HTML libre) : on garde donc notre propre champ structuré pour le RCCM.
+    fyscalys_rccm = fields.Char("RCCM")
     fyscalys_outlet_ids = fields.One2many("fyscalys.outlet", "company_id", string="Caisses Fyscalys")
     # Modèle de facture Fyscalys choisi (assistant fyscalys.template.wizard), parmi ceux de la société
     # chez Fyscalys.
@@ -188,8 +191,8 @@ class ResCompany(models.Model):
         nif = (data.get("nif") or self.fyscalys_company_nif or "").strip()
         if nif and not self.vat:
             vals["vat"] = nif
-        if data.get("rccm") and not self.company_registry:
-            vals["company_registry"] = data["rccm"]
+        if data.get("rccm") and not self.fyscalys_rccm:
+            vals["fyscalys_rccm"] = data["rccm"]
         if data.get("taxRegime"):
             vals["fyscalys_tax_regime"] = data["taxRegime"]
         if data.get("numberPrefix") and not self.fyscalys_number_prefix:

@@ -9,7 +9,6 @@
   elle est cherchée chez Fyscalys (GET /normalizations) avant tout renvoi, jamais renvoyée à l'aveugle.
 - Une facture « En attente DGI » est confirmée par son uid (PUT /normalizations/{uid}/confirm).
 """
-import base64
 import json
 import logging
 from datetime import timedelta
@@ -352,7 +351,7 @@ class AccountMove(models.Model):
         self.sudo().fyscalys_print_count += 1
         attachment = self.env["ir.attachment"].create({
             "name": f"{self.fyscalys_print_name or self.name} ({company.fyscalys_template_name or 'modèle Fyscalys'}).pdf",
-            "type": "binary", "datas": base64.b64encode(pdf),
+            "type": "binary", "raw": pdf,
             "res_model": "account.move", "res_id": self.id, "mimetype": "application/pdf",
         })
         return {"type": "ir.actions.act_url", "url": f"/web/content/{attachment.id}?download=true", "target": "self"}

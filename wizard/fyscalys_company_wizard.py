@@ -79,7 +79,7 @@ class FyscalysCompanyWizard(models.TransientModel):
             "quota_info": _("%(used)s société(s) créée(s) sur %(max)s", used=quota["used"], max=quota["max"]) if quota else False,
             "company_name": company.name,
             "nif": company.vat,
-            "rccm": company.company_registry,
+            "rccm": company.fyscalys_rccm,
             "address": address,
             "first_name": first,
             "last_name": last,
