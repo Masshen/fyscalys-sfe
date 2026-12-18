@@ -104,10 +104,23 @@
               <button name="action_fyscalys_template_editor" type="object" icon="fa-external-link" class="btn-link" string="Gérer les modèles (éditeur Fyscalys)"/>
             </div>
           </setting>
-          <setting string="Numéro imprimé" help="Numéro affiché comme numéro de la facture : celui sous lequel la DGI l'a enregistrée (recommandé), ou celui d'Odoo. L'autre est imprimé en référence."
+          <setting string="Numéro imprimé" help="Numéro affiché comme numéro de la facture, pour chaque méthode d'impression : celui sous lequel la DGI l'a enregistrée (recommandé), ou celui d'Odoo."
                    invisible="not fyscalys_company_id">
             <div class="content-group">
-              <div class="mt-2"><field name="fyscalys_print_number" widget="radio"/></div>
+              <div class="mt-2">
+                <label for="fyscalys_print_number_odoo" string="Impression Odoo (avec le bloc DGI)"/>
+                <field name="fyscalys_print_number_odoo" widget="radio"/>
+              </div>
+              <div class="text-muted mt-1">
+                L'autre numéro est imprimé en référence, en plus petit, sous celui-ci.
+              </div>
+              <div class="mt-3">
+                <label for="fyscalys_print_number_fyscalys" string="Impression Fyscalys (bouton « Imprimer avec Fyscalys »)"/>
+                <field name="fyscalys_print_number_fyscalys" widget="radio"/>
+              </div>
+              <div class="text-muted mt-1">
+                Ce gabarit n'affiche qu'un seul numéro : l'autre n'apparaît pas sur ce PDF.
+              </div>
               <div class="text-muted mt-2">
                 Odoo envoie toujours son propre numéro à la DGI (champ « rn » de la demande). Pour que la DGI
                 l'enregistre réellement à la place du numéro Fyscalys, demandez à Fyscalys de régler votre société

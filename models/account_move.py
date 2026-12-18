@@ -193,10 +193,10 @@ class AccountMove(models.Model):
                 or outlets.filtered(lambda o: o.user_id == move.invoice_user_id)[:1] \
                 or (outlets if len(outlets) == 1 else Outlet)
 
-    @api.depends("name", "fyscalys_invoice_number", "company_id.fyscalys_print_number")
+    @api.depends("name", "fyscalys_invoice_number", "company_id.fyscalys_print_number_odoo")
     def _compute_fyscalys_print_name(self):
         for move in self:
-            if move.fyscalys_invoice_number and move.company_id.fyscalys_print_number != "odoo":
+            if move.fyscalys_invoice_number and move.company_id.fyscalys_print_number_odoo != "odoo":
                 move.fyscalys_print_name = move.fyscalys_invoice_number
                 move.fyscalys_print_ref = _("Réf. Odoo : %s", move.name)
             else:
@@ -797,9 +797,14 @@ class AccountMove(models.Model):
         else:
             reference = origin.fyscalys_code or ""
 
+        if self.fyscalys_invoice_number and company.fyscalys_print_number_fyscalys != "odoo":
+            printed_number = self.fyscalys_invoice_number
+        else:
+            printed_number = self.name
+
         return {
             "type": self.fyscalys_dgi_type or TYPE_MAP.get(self.move_type, "FV"),
-            "number": self.fyscalys_print_name or self.name,
+            "number": printed_number,
             "date": format_date(self.env, self.invoice_date) if self.invoice_date else "",
             "dueDate": format_date(self.env, self.invoice_date_due) if self.invoice_date_due else "",
             # Le modèle imprime DUPLICATA dès la deuxième impression (SFE 1.8, 2.1 f).

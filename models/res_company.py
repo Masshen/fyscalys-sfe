@@ -94,12 +94,18 @@ class ResCompany(models.Model):
         string="Séparateur du numéro DGI",
         help="Séparateur entre le préfixe, l'année et le numéro du document envoyé à la DGI (rn), ex. "
              "« INV-2026-00027 ».")
-    fyscalys_print_number = fields.Selection(
+    fyscalys_print_number_odoo = fields.Selection(
         [("dgi", "Numéro de normalisation (DGI)"), ("odoo", "Numéro Odoo")],
-        string="Numéro imprimé", default="dgi",
-        help="Numéro affiché comme numéro de la facture sur le document : celui sous lequel la DGI a enregistré "
-             "la facture (attribué par Fyscalys), ou celui d'Odoo. L'autre numéro est imprimé en référence. "
-             "La pièce comptable d'Odoo garde toujours son propre numéro.")
+        string="Numéro imprimé (impression Odoo)", default="dgi",
+        help="Numéro affiché comme numéro de la facture sur l'impression Odoo classique : celui sous lequel la "
+             "DGI a enregistré la facture (attribué par Fyscalys), ou celui d'Odoo. L'autre numéro est imprimé "
+             "en référence. La pièce comptable d'Odoo garde toujours son propre numéro.")
+    fyscalys_print_number_fyscalys = fields.Selection(
+        [("dgi", "Numéro de normalisation (DGI)"), ("odoo", "Numéro Odoo")],
+        string="Numéro imprimé (impression Fyscalys)", default="dgi",
+        help="Numéro affiché comme numéro de la facture sur le PDF rendu par le service Fyscalys (bouton "
+             "« Imprimer avec Fyscalys »), indépendamment du réglage de l'impression Odoo : ce gabarit n'affiche "
+             "qu'un seul numéro, jamais les deux ensemble.")
 
     def _fyscalys_rate(self, currency, date):
         """Taux d'Odoo (monnaie de la société pour 1 unité de devise) à cette date, ou 0 s'il n'en a aucun."""

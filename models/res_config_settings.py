@@ -27,7 +27,8 @@ class ResConfigSettings(models.TransientModel):
             "params": {"type": "success", "title": _("Taux de la DGI"),
                        "message": "\n".join(loaded) or _("Aucun nouveau taux."), "sticky": False},
         }
-    fyscalys_print_number = fields.Selection(related="company_id.fyscalys_print_number", readonly=False)
+    fyscalys_print_number_odoo = fields.Selection(related="company_id.fyscalys_print_number_odoo", readonly=False)
+    fyscalys_print_number_fyscalys = fields.Selection(related="company_id.fyscalys_print_number_fyscalys", readonly=False)
     fyscalys_invoice_prefix = fields.Char(related="company_id.fyscalys_invoice_prefix", readonly=False)
     fyscalys_number_prefix = fields.Char(related="company_id.fyscalys_number_prefix", readonly=False)
     fyscalys_number_separator = fields.Selection(related="company_id.fyscalys_number_separator", readonly=False)

@@ -36,8 +36,8 @@ class TestTemplatePrint(FyscalysTestCommon):
         self.assertEqual(template_id, "tpl-123")
         self.assertEqual(render.call_args.kwargs["normalization_uid"], move.fyscalys_uid)
         # Contrat InvoiceDataTemplate : la facture telle qu'affichée par Odoo, sans éléments DGI
-        # (Fyscalys les reprend de la normalisation).
-        self.assertEqual(data["number"], move.fyscalys_print_name or move.name)
+        # (Fyscalys les reprend de la normalisation). Numéro DGI par défaut (fyscalys_print_number_fyscalys).
+        self.assertEqual(data["number"], move.fyscalys_invoice_number)
         self.assertEqual(len(data["lines"]), 1)
         self.assertEqual(data["totalTTC"], move.amount_total)
         self.assertNotIn("security", data)
@@ -55,6 +55,17 @@ class TestTemplatePrint(FyscalysTestCommon):
         with patch.object(fc, "render_template", return_value=PDF) as render:
             move.action_fyscalys_template_print()
         self.assertTrue(render.call_args.args[2]["isDownloaded"])
+
+    def test_print_number_setting_independent_per_method(self):
+        """Les deux réglages (impression Odoo / impression Fyscalys) sont indépendants : changer l'un
+        ne change pas l'autre (demande du client, 18/12/2026)."""
+        move = self._normalized_invoice()
+        self.env.company.fyscalys_print_number_fyscalys = "odoo"
+        # Impression Odoo (fyscalys_print_name) reste sur le numéro DGI, réglage inchangé.
+        self.assertEqual(move.fyscalys_print_name, move.fyscalys_invoice_number)
+        # Impression Fyscalys bascule sur le numéro Odoo, seul son propre réglage a changé.
+        data = move._fyscalys_template_data()
+        self.assertEqual(data["number"], move.name)
 
     def test_client_type_label_not_code(self):
         move = self._normalized_invoice()
